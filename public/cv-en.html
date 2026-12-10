@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>CV — Mouhamet Barry | Networks &amp; Telecommunications Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: #ffffff;
+      color: #1e293b;
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      padding: 6.5mm 10mm;
+      line-height: 1.26;
+      font-size: 8.3pt;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .cv-header {
+      text-align: center;
+      margin-bottom: 5px;
+      padding-bottom: 4.5px;
+      border-bottom: 2px solid #0f172a;
+    }
+
+    .name {
+      font-size: 15.5pt;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .role {
+      font-size: 9pt;
+      font-weight: 700;
+      color: #0284c7;
+      margin-top: 1.5px;
+    }
+
+    .contact-row {
+      font-size: 7.8pt;
+      color: #475569;
+      margin-top: 2px;
+    }
+
+    .contact-row.links {
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .contact-row a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .section {
+      margin-top: 5.5px;
+    }
+
+    .section-title {
+      font-size: 8.9pt;
+      font-weight: 800;
+      color: #0f172a;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      border-bottom: 1.5px solid #0284c7;
+      padding-bottom: 1.5px;
+      margin-bottom: 3.5px;
+    }
+
+    .profile-text {
+      font-size: 7.9pt;
+      color: #1e293b;
+      text-align: justify;
+      line-height: 1.28;
+    }
+
+    .skills-axes {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .skill-axis-group {
+      padding-left: 6px;
+      border-left: 2px solid #0284c7;
+    }
+
+    .skill-axis-label {
+      font-size: 7.6pt;
+      font-weight: 800;
+      color: #0284c7;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 1px;
+    }
+
+    .skill-row {
+      font-size: 7.7pt;
+      line-height: 1.23;
+      color: #1e293b;
+    }
+
+    .bullet {
+      color: #0284c7;
+      font-weight: 700;
+    }
+
+    .skill-cat {
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3.2px;
+    }
+
+    .project-item {
+      line-height: 1.22;
+    }
+
+    .project-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .project-title {
+      font-size: 8.05pt;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .project-repo {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 6.9pt;
+      font-weight: 600;
+      color: #0284c7;
+      white-space: nowrap;
+    }
+
+    .project-desc {
+      font-size: 7.65pt;
+      color: #1e293b;
+      padding-left: 9px;
+      margin-top: 0.5px;
+      line-height: 1.23;
+    }
+
+    .edu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .edu-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .edu-title {
+      font-size: 8.05pt;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .edu-inst {
+      font-weight: 500;
+      font-style: italic;
+      color: #475569;
+    }
+
+    .edu-period {
+      font-size: 7.7pt;
+      font-weight: 700;
+      color: #0284c7;
+      white-space: nowrap;
+    }
+
+    .edu-desc {
+      font-size: 7.65pt;
+      color: #1e293b;
+      padding-left: 9px;
+      margin-top: 0.5px;
+      line-height: 1.23;
+    }
+
+    .themes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px 8px;
+      padding-left: 9px;
+      margin-top: 2.5px;
+    }
+
+    .theme-item {
+      font-size: 7.35pt;
+      line-height: 1.22;
+      color: #1e293b;
+      padding: 3px 5px;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 3px;
+    }
+
+    .theme-code {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 6.7pt;
+      font-weight: 700;
+      color: #0284c7;
+      margin-bottom: 1px;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="cv-header">
+    <h1 class="name">Mouhamet Barry</h1>
+    <div class="role">Networks &amp; Telecommunications Engineer — Master 1 Networks &amp; Telecoms · B.Sc. Computer Science (Internship / Apprenticeship)</div>
+    <div class="contact-row">
+      Dakar, Senegal (Relocation / Remote) &bull; elhadjibarry2001@gmail.com &bull; mouhamet.barry@ucad.edu.sn
+    </div>
+    <div class="contact-row links">
+      Portfolio: <a href="https://mbarry.is-a.dev">https://mbarry.is-a.dev</a> &bull;
+      GitHub: <a href="https://github.com/eMb0811">https://github.com/eMb0811</a> &bull;
+      LinkedIn: <a href="https://www.linkedin.com/in/mouhamed-barry-043375259">linkedin.com/in/mouhamed-barry-043375259</a>
+    </div>
+  </header>
+
+  <section class="section">
+    <h2 class="section-title">1. Professional Summary</h2>
+    <p class="profile-text">
+      <strong>Master 1 student in Networks &amp; Telecommunications (Networks, Systems &amp; Services Track — FST, Université Cheikh Anta Diop de Dakar / UCAD)</strong> and <strong>Bachelor of Science (Licence) in Computer Science</strong> graduate from <strong>FST – UCAD</strong>, specializing in designing, operating, and securing enterprise network and telecom infrastructures. Core expertise spans <strong>fixed, mobile &amp; telecom network architectures</strong> (Cisco Catalyst 802.1Q, SDN Open vSwitch, pfSense, OpenVPN), <strong>critical network services, systems &amp; virtualization</strong> (BIND9 DNS, ISC-DHCP, OpenLDAP, FreeRADIUS, Linux/Windows, Proxmox VE), and <strong>network security, NOC monitoring &amp; NetOps automation</strong> (Suricata IDS, Wazuh SIEM, Prometheus, Grafana, Python SOAR, Ansible/Terraform). Seeking an engineering internship or apprenticeship in Networks &amp; Telecoms, Systems/Network Services, or Network Security / NOC.
+    </p>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">2. Technical Skills — 9 Networks &amp; Telecommunications Clusters</h2>
+    <div class="skills-axes">
+      <div class="skill-axis-group">
+        <div class="skill-axis-label">Axis 1 · Fixed, Mobile &amp; Telecom Network Architectures</div>
+        <div class="skill-row"><span class="bullet">&#9642;</span> <span class="skill-cat">LAN Switching &amp; 802.1Q VLANs:</span> Cisco Catalyst IOS, VLAN segmentation, 802.1Q Trunking, STP PortFast, Router-on-a-Stick, OSPF/EIGRP, ACLs.</div>
+        <div class="skill-row"><span class="bullet">&#9642;</span> <span class="skill-cat">IP Routing, VPN &amp; Filtering:</span> pfSense, Site-to-Site OpenVPN tunnels, NAT/iptables, Linux Netplan routing, Captive Portal, NTOPng flow telemetry.</div>
+        <div class="skill-row"><span class="bullet">&#9642;</span> <span class="skill-cat">SDN, Fixed/Mobile &amp; Telecom Systems:</span> Open vSwitch (SPAN Port Mirroring), Mininet SDN topologies, fixed/mobile architectures &amp; telecom systems.</div>
+      </div>
+
+      <div class="skill-axis-group">
+        <div class="skill-axis-label">Axis 2 · Network Services, Systems &amp; Virtualization</div>
+        <div class="skill-row"><span class="bullet">&#9642;</span> <span class="skill-cat">DNS, DHCP &amp; AAA Services:</span> Hierarchical &amp; authoritative BIND9 (NS delegations, glue records), ISC-DHCP, OpenLDAP directory, FreeRADIUS access control.</div>
+        <div class="skill-row"><span class="bullet">&#9642;</span> <span class="skill-cat">Linux &amp; Windows Systems Administration:</span> Debian/Ubuntu Server, Windows Server, Postfix/Dovecot mail, Nginx reverse proxy, SSH/SFTP, ISPConfig.</div>
+        <div class="skill-row"><span class="bullet">&#9642;</span> <span class="skill-cat">Virtualization, Containers &amp; Cloud VPC:</span> Proxmox VE (KVM/LXC, virtual bridges), Docker, Kubernetes (Kind), Cloud-Init, AWS VPC/EC2 cloud networking.</div>
+      </div>
+
+      <div class="skill-axis-group">
+        <div class="skill-axis-label">Axis 3 · Network Security, NOC Monitoring &amp; NetOps Automation</div>
+        <div class="skill-row"><span class="bullet">&#9642;</span> <span class="skill-cat">Intrusion Detection &amp; SIEM:</span> Suricata IDS (L7 DPI inspection), Wazuh SIEM/HIDS, RSyslog log centralization, ClickHouse network forensics.</div>
+        <div class="skill-row"><span class="bullet">&#9642;</span> <span class="skill-cat">NOC Monitoring &amp; Observability:</span> Prometheus, Grafana (Alerting-as-Code), Blackbox &amp; PVE Exporters, Grafana Alloy, VictoriaMetrics, Loki.</div>
+        <div class="skill-row"><span class="bullet">&#9642;</span> <span class="skill-cat">NetOps Automation &amp; Resilience:</span> Python SOAR orchestration, service self-healing, dynamic IP quarantine (PF/iptables), Bash, PowerShell, Ansible, Terraform.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">3. Flagship Network, Services &amp; NOC Security Engineering Projects</h2>
+    <div class="project-list">
+      <div class="project-item">
+        <div class="project-head">
+          <span class="project-title"><span class="bullet">&#9656;</span> Hybrid Cisco Catalyst &amp; Proxmox VE Multi-VLAN Network Architecture</span>
+          <span class="project-repo">github.com/eMb0811/reseau-multi-vlan-proxmox</span>
+        </div>
+        <p class="project-desc">Physical and virtualized L2/L3 802.1Q segmentation (Cisco Catalyst, STP PortFast, Proxmox trunking), Linux inter-VLAN routing (Netplan, ISC-DHCP, iptables NAT), pfSense Site-to-Site OpenVPN tunnel, FreeRADIUS/OpenLDAP AAA authentication, and NTOPng traffic visibility.</p>
+      </div>
+
+      <div class="project-item">
+        <div class="project-head">
+          <span class="project-title"><span class="bullet">&#9656;</span> Cloud-Native 360° NOC/SOC Architecture &amp; SDN Telemetry</span>
+          <span class="project-repo">github.com/eMb0811/architecture-noc-soc-360-lab</span>
+        </div>
+        <p class="project-desc">Mininet &amp; Open vSwitch SDN topology with SPAN Port Mirroring feeding Suricata IDS (L7 DPI), monitored services on Kubernetes (Kind), unified Grafana Alloy telemetry to VictoriaMetrics, Loki &amp; ClickHouse (L7 forensics), and Grafana Alerting-as-Code with SOAR webhook response.</p>
+      </div>
+
+      <div class="project-item">
+        <div class="project-head">
+          <span class="project-title"><span class="bullet">&#9656;</span> NOC Monitoring, Self-Healing &amp; IP Quarantine Platform (Proxmox VE &amp; pfSense)</span>
+          <span class="project-repo">github.com/eMb0811/supervision-securite-remediation-proxmox</span>
+        </div>
+        <p class="project-desc">Continuous monitoring of a virtualized multi-service infrastructure (pfSense firewall, OpenLDAP directory, DNS services, NOC/SOC nodes) via Prometheus, Blackbox/PVE Exporters &amp; Grafana; Python NetOps/SOAR engine delivering risk scoring, crash-loop-safe self-healing, and surgical PF/iptables IP quarantine.</p>
+      </div>
+
+      <div class="project-item">
+        <div class="project-head">
+          <span class="project-title"><span class="bullet">&#9656;</span> Automated Hierarchical &amp; Authoritative BIND9 DNS Infrastructure</span>
+          <span class="project-repo">github.com/eMb0811/dns-hierarchique-proxmox-bind9</span>
+        </div>
+        <p class="project-desc">Reproducible Bash-orchestrated deployment of a complete DNS hierarchy (root, TLD, authoritative zones, and resolvers) on BIND9 and Proxmox VE: NS delegations and glue records, zone integrity validation, distributed name resolution, and service resilience.</p>
+      </div>
+
+      <div class="project-item">
+        <div class="project-head">
+          <span class="project-title"><span class="bullet">&#9656;</span> Automated Network Services &amp; Hosting Platform (ISPConfig / Cloud-Init)</span>
+          <span class="project-repo">github.com/eMb0811/infrastructure-hebergement-ispconfig</span>
+        </div>
+        <p class="project-desc">Cloud-Init provisioning of an integrated Linux network services stack (Nginx, BIND9 DNS, Postfix/Dovecot mail, SFTP access) managed via ISPConfig and backed by automated operational and audit scripts in Bash and PowerShell.</p>
+      </div>
+
+      <div class="project-item">
+        <div class="project-head">
+          <span class="project-title"><span class="bullet">&#9656;</span> Network Log Centralization &amp; SIEM Correlation (Wazuh &amp; RSyslog)</span>
+          <span class="project-repo">SOC / Networking Lab — FST UCAD</span>
+        </div>
+        <p class="project-desc">Secure collection of network and system logs via RSyslog into Wazuh SIEM/HIDS: event normalization, intrusion and authentication-anomaly detection rules, and real-time alert correlation supporting NOC/SOC incident investigation.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">4. Education (UCAD) &amp; Languages</h2>
+    <div class="edu-list">
+      <div>
+        <div class="edu-head">
+          <span class="edu-title"><span class="bullet">&#9642;</span> Master 1 in Networks &amp; Telecommunications — Networks, Systems &amp; Services Track <span class="edu-inst">— FST, Université Cheikh Anta Diop de Dakar (UCAD)</span></span>
+          <span class="edu-period">2025 – Present</span>
+        </div>
+        <div class="themes-grid">
+          <div class="theme-item"><span class="theme-code">Networks &amp; Telecoms</span><strong>Network &amp; Telecom Architectures</strong> — Fixed/mobile networks, advanced routing, SDN &amp; telecom systems.</div>
+          <div class="theme-item"><span class="theme-code">Services &amp; Cloud</span><strong>Network Services &amp; Virtualization</strong> — Linux/Windows, DNS/AAA, Proxmox VE &amp; distributed systems.</div>
+          <div class="theme-item"><span class="theme-code">Security &amp; NOC</span><strong>Network Security, NOC &amp; NetOps</strong> — IDS/SIEM, monitoring, resilience &amp; automation.</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="edu-head">
+          <span class="edu-title"><span class="bullet">&#9642;</span> Bachelor of Science (Licence) in Computer Science <span class="edu-inst">— Faculty of Science &amp; Technology (FST), Université Cheikh Anta Diop de Dakar (UCAD)</span></span>
+          <span class="edu-period">2022 – 2025</span>
+        </div>
+        <div class="edu-desc">Core computer science &amp; infrastructure foundations: <strong>Linux Systems Administration (LPIC-1 track)</strong>, <strong>Cisco Networking &amp; Routing</strong> (VLANs, OSPF, EIGRP, ACLs, IPv6), <strong>Distributed Architectures</strong>, Software Engineering, and <strong>Relational SQL Databases</strong>.</div>
+      </div>
+
+      <div class="skill-row" style="margin-top: 1.5px;">
+        <span class="bullet">&#9642;</span> <span class="skill-cat">Languages &amp; Personal Infrastructure:</span> <strong>French:</strong> Native / Fluent &nbsp;|&nbsp; <strong>English:</strong> Technical &amp; Professional (RFCs, CLI, international documentation) &nbsp;|&nbsp; Self-hosted portfolio on AWS EC2 (Terraform, Ansible, Docker, Caddy TLS): <strong>mbarry.is-a.dev</strong>.
+      </div>
+    </div>
+  </section>
+</body>
+
+</html>

@@ -1,169 +1,276 @@
-export const categoriesSkills = [
-  'Cloud, DevSecOps & IaC',
-  'Cybersécurité, SOC & Observabilité',
-  'Réseaux, Télécoms & Virtualisation',
-  'Dév Full-Stack, Mobile & IA',
-  'Tous',
+export const skillCategories = [
+  {
+    id: 'all',
+    roleLensId: 'all',
+    label: { fr: 'Tous (9)', en: 'All (9)' },
+  },
+  {
+    id: 'architectures-reseaux-telecoms',
+    roleLensId: 'architectures-reseaux-telecoms',
+    label: { fr: 'Architectures Réseaux & Télécoms', en: 'Network & Telecom Architectures' },
+  },
+  {
+    id: 'services-systemes-virtualisation',
+    roleLensId: 'services-systemes-virtualisation',
+    label: { fr: 'Services Réseaux & Systèmes', en: 'Network Services & Systems' },
+  },
+  {
+    id: 'securite-noc-netops',
+    roleLensId: 'securite-noc-netops',
+    label: { fr: 'Sécurité Réseau, NOC & NetOps', en: 'Network Security, NOC & NetOps' },
+  },
 ];
 
 export const skills = [
   // ============================================================================
-  // 1. CLOUD, DEVSECOPS & IAC (4 compétences)
+  // DOMAINE 1 — ARCHITECTURES RÉSEAUX FIXES, MOBILES & TÉLÉCOMS (3 blocs)
   // ============================================================================
   {
-    id: 'cloud-iac',
-    nom: 'Cloud (AWS) & Infrastructure as Code',
-    categorie: 'Cloud, DevSecOps & IaC',
-    niveau: 4,
-    pourcentage: 82,
-    statut: 'Opérationnel',
-    tags: ['AWS EC2 / VPC / SG', 'Amazon ECR', 'Terraform (HCL)', 'Cloud-Init', 'Architecture SAA-C03'],
+    id: 'commutation-lan-vlan',
+    categoryId: 'architectures-reseaux-telecoms',
+    roleLensId: 'architectures-reseaux-telecoms',
+    tier: 'advanced',
+    nom: {
+      fr: 'Commutation LAN & VLAN 802.1Q',
+      en: 'LAN Switching & 802.1Q VLANs',
+    },
+    evidenceSummary: {
+      fr: 'Segmentation multi-VLAN sur switch physique Cisco Catalyst, STP Portfast, Trunking 802.1Q et Router-on-a-Stick.',
+      en: 'Multi-VLAN segmentation on physical Cisco Catalyst switches, STP Portfast, 802.1Q trunking, and Router-on-a-Stick.',
+    },
+    projectIds: ['reseau-multi-vlan-proxmox'],
+    themeIds: ['architectures-reseaux-telecoms'],
+    tags: [
+      'Cisco IOS (Catalyst)',
+      'VLAN 802.1Q & Trunking',
+      'Spanning-Tree (STP / Portfast)',
+      'Router-on-a-Stick',
+      'Bridges VLAN-Aware',
+    ],
   },
   {
-    id: 'ansible-config',
-    nom: 'Automatisation & Gestion de Configuration',
-    categorie: 'Cloud, DevSecOps & IaC',
-    niveau: 4,
-    pourcentage: 84,
-    statut: 'Opérationnel',
-    tags: ['Ansible Playbooks', 'Systemd & Hardening', 'Provisioning K3s / DB', 'Bash / PowerShell', 'Swap & Tuning Linux'],
+    id: 'routage-vpn-filtrage',
+    categoryId: 'architectures-reseaux-telecoms',
+    roleLensId: 'architectures-reseaux-telecoms',
+    tier: 'advanced',
+    nom: {
+      fr: 'Routage IP, VPN & Filtrage',
+      en: 'IP Routing, VPN & Filtering',
+    },
+    evidenceSummary: {
+      fr: 'Tunnels chiffrés OpenVPN Site-to-Site inter-pfSense, NAT/iptables stateful, Netplan et métrologie LAN NTOPng.',
+      en: 'Inter-pfSense Site-to-Site OpenVPN tunnels, stateful NAT/iptables filtering, Netplan routing, and NTOPng metrology.',
+    },
+    projectIds: [
+      'reseau-multi-vlan-proxmox',
+      'supervision-securite-remediation-proxmox',
+    ],
+    themeIds: ['architectures-reseaux-telecoms'],
+    tags: [
+      'pfSense',
+      'OpenVPN Site-to-Site',
+      'NAT & iptables Stateful',
+      'Netplan (Routage Linux)',
+      'NTOPng (Métrologie)',
+    ],
   },
   {
-    id: 'k8s-containers',
-    nom: 'Conteneurisation Docker & Kubernetes',
-    categorie: 'Cloud, DevSecOps & IaC',
-    niveau: 4,
-    pourcentage: 85,
-    statut: 'Opérationnel',
-    tags: ['Docker Multi-Stage', 'Docker Compose', 'Kubernetes (K3s, Kind, Minikube)', 'RollingUpdate & Probes', 'GHCR & Docker Hub'],
-  },
-  {
-    id: 'cicd-devsecops',
-    nom: 'Pipelines CI/CD, GitOps & DevSecOps',
-    categorie: 'Cloud, DevSecOps & IaC',
-    niveau: 4,
-    pourcentage: 84,
-    statut: 'Opérationnel',
-    tags: ['GitHub Actions', 'Trivy (Shift-Left)', 'Watchtower Auto-Deploy', 'Caddy 2 SSL (Let’s Encrypt)', 'Nginx Reverse Proxy'],
+    id: 'sdn-reseaux-telecoms',
+    categoryId: 'architectures-reseaux-telecoms',
+    roleLensId: 'architectures-reseaux-telecoms',
+    tier: 'foundation',
+    nom: {
+      fr: 'SDN, Réseaux Fixes/Mobiles & Télécoms',
+      en: 'SDN, Fixed/Mobile Networks & Telecoms',
+    },
+    evidenceSummary: {
+      fr: 'Commutation logicielle Open vSwitch (SPAN) & Mininet combinées aux fondamentaux des réseaux fixes, mobiles (4G/5G) et télécoms.',
+      en: 'Software-defined Open vSwitch (SPAN) & Mininet switching paired with fixed, mobile (4G/5G), and telecom network fundamentals.',
+    },
+    projectIds: [
+      'architecture-noc-soc-360-lab',
+      'reseau-multi-vlan-proxmox',
+    ],
+    themeIds: ['architectures-reseaux-telecoms'],
+    tags: [
+      'Open vSwitch (Port Mirroring SPAN)',
+      'Mininet (SDN / OpenFlow)',
+      'Réseaux Fixes & Accès',
+      'Réseaux Mobiles (4G/5G)',
+      'Architectures Télécoms',
+    ],
   },
 
   // ============================================================================
-  // 2. CYBERSÉCURITÉ, SOC & OBSERVABILITÉ (4 compétences)
+  // DOMAINE 2 — SERVICES RÉSEAUX, SYSTÈMES & VIRTUALISATION (3 blocs)
   // ============================================================================
   {
-    id: 'observabilite-metrics',
-    nom: 'Supervision Temps Réel & Métriques (NOC/SRE)',
-    categorie: 'Cybersécurité, SOC & Observabilité',
-    niveau: 4,
-    pourcentage: 86,
-    statut: 'Opérationnel',
-    tags: ['Prometheus (TSDB)', 'VictoriaMetrics', 'Grafana Enterprise (Node Graph)', 'Alerting-as-Code', 'Blackbox / PVE / Node Exporter'],
+    id: 'services-dns-dhcp-aaa',
+    categoryId: 'services-systemes-virtualisation',
+    roleLensId: 'services-systemes-virtualisation',
+    tier: 'advanced',
+    nom: {
+      fr: 'Services DNS, DHCP & AAA',
+      en: 'DNS, DHCP & AAA Services',
+    },
+    evidenceSummary: {
+      fr: 'Hiérarchie DNS BIND9 multi-niveaux (Racine/TLD/SLD), DHCP multi-pools et fédération AAA OpenLDAP / FreeRADIUS.',
+      en: 'Multi-tier BIND9 DNS hierarchy (Root/TLD/SLD), multi-pool ISC-DHCP, and OpenLDAP / FreeRADIUS AAA federation.',
+    },
+    projectIds: [
+      'dns-hierarchique-proxmox-bind9',
+      'reseau-multi-vlan-proxmox',
+      'infrastructure-hebergement-ispconfig',
+    ],
+    themeIds: ['services-systemes-virtualisation'],
+    tags: [
+      'ISC BIND9 (Hiérarchique & Autoritaire)',
+      'ISC-DHCP Multi-Pools',
+      'OpenLDAP (slapd)',
+      'FreeRADIUS (AAA / Captif)',
+      'Glue Records & dig +trace',
+    ],
   },
   {
-    id: 'logs-forensics',
-    nom: 'Centralisation de Logs & Forensics Réseau',
-    categorie: 'Cybersécurité, SOC & Observabilité',
-    niveau: 4,
-    pourcentage: 82,
-    statut: 'Opérationnel',
-    tags: ['Grafana Loki v3', 'Promtail (Redaction PII)', 'Grafana Alloy', 'ClickHouse (Forensics L7)', 'RSyslog & NTOPng'],
+    id: 'admin-linux-windows',
+    categoryId: 'services-systemes-virtualisation',
+    roleLensId: 'services-systemes-virtualisation',
+    tier: 'operational',
+    nom: {
+      fr: 'Administration Systèmes Linux & Windows',
+      en: 'Linux & Windows Systems Administration',
+    },
+    evidenceSummary: {
+      fr: 'Exploitation Debian/Ubuntu et Windows Server, messagerie Postfix/Dovecot, serveurs Nginx et durcissement SSH/SFTP.',
+      en: 'Debian/Ubuntu and Windows Server operations, Postfix/Dovecot mail stacks, Nginx hosting, and SSH/SFTP hardening.',
+    },
+    projectIds: [
+      'infrastructure-hebergement-ispconfig',
+      'dns-hierarchique-proxmox-bind9',
+      'siem-wazuh-rsyslog',
+    ],
+    themeIds: ['services-systemes-virtualisation'],
+    tags: [
+      'Debian & Ubuntu Server',
+      'Windows Server (AD / DNS)',
+      'Postfix, Dovecot & Rspamd',
+      'Nginx & ISPConfig 3',
+      'SSH / SFTP Hardening',
+    ],
   },
   {
-    id: 'ids-siem-soc',
-    nom: 'Détection d’Intrusions (IDS) & SIEM SOC',
-    categorie: 'Cybersécurité, SOC & Observabilité',
-    niveau: 4,
-    pourcentage: 80,
-    statut: 'Opérationnel',
-    tags: ['Suricata IDS (DPI L7, eve.json)', 'Wazuh SIEM / HIDS', 'Port Mirroring OVS (SPAN)', 'Détection SQLi / Nmap', 'FIM & Threat Hunting'],
-  },
-  {
-    id: 'soar-aiops',
-    nom: 'Remédiation Active (SOAR), Self-Healing & AIOps',
-    categorie: 'Cybersécurité, SOC & Observabilité',
-    niveau: 4,
-    pourcentage: 82,
-    statut: 'Opérationnel',
-    tags: ['Self-Healing Python (< 10s)', 'Quarantaine IP pfSense / iptables', 'Score de Risque Corrélé', 'Agent SRE Ollama (LLaMA 3.2)', 'Webhooks Discord / n8n'],
+    id: 'virtualisation-conteneurs-vpc',
+    categoryId: 'services-systemes-virtualisation',
+    roleLensId: 'services-systemes-virtualisation',
+    tier: 'advanced',
+    nom: {
+      fr: 'Virtualisation, Conteneurisation & Cloud VPC',
+      en: 'Virtualization, Containerization & Cloud VPC',
+    },
+    evidenceSummary: {
+      fr: 'Hyperviseur Proxmox VE (VLAN-aware, RBAC), déploiements Cloud-Init, conteneurs Docker/Kubernetes Kind et réseaux AWS VPC.',
+      en: 'Proxmox VE virtualization (VLAN-aware, RBAC), Cloud-Init provisioning, Docker/Kubernetes Kind workloads, and AWS VPC networking.',
+    },
+    projectIds: [
+      'supervision-securite-remediation-proxmox',
+      'architecture-noc-soc-360-lab',
+      'infrastructure-hebergement-ispconfig',
+    ],
+    themeIds: ['services-systemes-virtualisation'],
+    tags: [
+      'Proxmox VE (LXC / QEMU / RBAC)',
+      'Docker & Docker Compose',
+      'Kubernetes (Kind)',
+      'Cloud-Init (Seed ISO)',
+      'AWS VPC / EC2',
+    ],
   },
 
   // ============================================================================
-  // 3. RÉSEAUX, TÉLÉCOMS & VIRTUALISATION (4 compétences)
+  // DOMAINE 3 — SÉCURITÉ RÉSEAU, SUPERVISION NOC & AUTOMATISATION NETOPS (3 blocs)
   // ============================================================================
   {
-    id: 'proxmox-virt',
-    nom: 'Virtualisation d’Entreprise (Proxmox VE & VMware)',
-    categorie: 'Réseaux, Télécoms & Virtualisation',
-    niveau: 4,
-    pourcentage: 88,
-    statut: 'Opérationnel',
-    tags: ['Proxmox VE 8.x', 'Conteneurs LXC & VMs QEMU', 'Bridges VLAN-Aware (vmbr)', 'Pools & RBAC (@pve)', 'VMware Workstation'],
+    id: 'detection-intrusions-siem',
+    categoryId: 'securite-noc-netops',
+    roleLensId: 'securite-noc-netops',
+    tier: 'operational',
+    nom: {
+      fr: 'Détection d’Intrusions & SIEM',
+      en: 'Intrusion Detection & SIEM',
+    },
+    evidenceSummary: {
+      fr: 'Sonde Suricata IDS DPI sur flux SPAN, SIEM/HIDS Wazuh (FIM), centralisation RSyslog et forensics SQL ClickHouse.',
+      en: 'Suricata IDS DPI sensor on SPAN traffic, Wazuh SIEM/HIDS (FIM), centralized RSyslog, and ClickHouse L7 SQL forensics.',
+    },
+    projectIds: [
+      'architecture-noc-soc-360-lab',
+      'siem-wazuh-rsyslog',
+    ],
+    themeIds: ['securite-noc-netops'],
+    tags: [
+      'Suricata IDS (DPI L7)',
+      'Wazuh SIEM / HIDS (FIM)',
+      'RSyslog Centralisé',
+      'ClickHouse Forensics L7',
+      'Détection SQLi / Nmap / SSH',
+    ],
   },
   {
-    id: 'cisco-sdn-vlan',
-    nom: 'Commutation, Routage Multi-VLAN & SDN',
-    categorie: 'Réseaux, Télécoms & Virtualisation',
-    niveau: 4,
-    pourcentage: 85,
-    statut: 'Opérationnel',
-    tags: ['Switch Cisco Catalyst (IOS)', 'Trunk 802.1Q & STP Portfast', 'Router-on-a-Stick Ubuntu (Netplan)', 'OSPF / EIGRP / RIP / IPv6', 'Mininet & Open vSwitch (OVS)'],
+    id: 'supervision-noc-observabilite',
+    categoryId: 'securite-noc-netops',
+    roleLensId: 'securite-noc-netops',
+    tier: 'advanced',
+    nom: {
+      fr: 'Supervision NOC & Observabilité',
+      en: 'NOC Monitoring & Observability',
+    },
+    evidenceSummary: {
+      fr: 'Collecte haute fréquence (5s) Prometheus/Blackbox, Grafana Alerting-as-Code, Grafana Alloy, VictoriaMetrics et Loki.',
+      en: 'High-frequency (5s) Prometheus/Blackbox probing, Grafana Alerting-as-Code, Grafana Alloy, VictoriaMetrics, and Loki.',
+    },
+    projectIds: [
+      'supervision-securite-remediation-proxmox',
+      'architecture-noc-soc-360-lab',
+    ],
+    themeIds: ['securite-noc-netops'],
+    tags: [
+      'Prometheus & Blackbox Exporter',
+      'Grafana & Node Graph',
+      'Grafana Alloy',
+      'VictoriaMetrics (TSDB)',
+      'Grafana Loki & Alerting-as-Code',
+    ],
   },
   {
-    id: 'pfsense-vpn-aaa',
-    nom: 'Pare-feu pfSense, VPN & Authentification AAA',
-    categorie: 'Réseaux, Télécoms & Virtualisation',
-    niveau: 4,
-    pourcentage: 83,
-    statut: 'Opérationnel',
-    tags: ['pfSense CE 2.7', 'OpenVPN Site-to-Site', 'FreeRADIUS (UDP 1812)', 'Annuaire OpenLDAP (slapd)', 'Portail Captif & NAT iptables'],
-  },
-  {
-    id: 'dns-mail-hosting',
-    nom: 'DNS Hiérarchique BIND9, Messagerie & Hébergement',
-    categorie: 'Réseaux, Télécoms & Virtualisation',
-    niveau: 4,
-    pourcentage: 86,
-    statut: 'Opérationnel',
-    tags: ['BIND9 (Racine, TLD, SLD, Glue)', 'ISC-DHCP & Dnsmasq', 'ISPConfig 3 & Virtualmin', 'Postfix / Dovecot / Roundcube', 'WordPress & Redis Cache'],
-  },
-
-  // ============================================================================
-  // 4. DÉV FULL-STACK, MOBILE & IA (4 compétences)
-  // ============================================================================
-  {
-    id: 'python-django',
-    nom: 'Python, API RESTful Django DRF & Scripting SRE',
-    categorie: 'Dév Full-Stack, Mobile & IA',
-    niveau: 4,
-    pourcentage: 82,
-    statut: 'Opérationnel',
-    tags: ['Python 3.11+', 'Django 4.2 & DRF', 'SimpleJWT & OpenAPI Swagger', 'Flask & Gunicorn', 'Pytest & Automatisation Système'],
-  },
-  {
-    id: 'java-jakarta',
-    nom: 'Java 17, Jakarta EE 10 & Architectures Distribuées',
-    categorie: 'Dév Full-Stack, Mobile & IA',
-    niveau: 4,
-    pourcentage: 80,
-    statut: 'Opérationnel',
-    tags: ['Java 17 & Jakarta EE 10', 'Servlets 6 / JSP / CDI Weld', 'JPA / Hibernate 6 & HikariCP', 'JAX-RS REST & RMI', 'Maven Multi-Module & Tomcat 10'],
-  },
-  {
-    id: 'ts-nextjs-react',
-    nom: 'Full-Stack TypeScript, Next.js 15 & React 19',
-    categorie: 'Dév Full-Stack, Mobile & IA',
-    niveau: 4,
-    pourcentage: 80,
-    statut: 'Opérationnel',
-    tags: ['Next.js 14 / 15 (App Router)', 'React 19 & TypeScript 5', 'Prisma ORM & Zod', 'PWA & Service Workers', 'Tailwind CSS v4 & Shadcn UI'],
-  },
-  {
-    id: 'mobile-ia-db',
-    nom: 'Mobile (React Native / Android), Bases SQL & IA',
-    categorie: 'Dév Full-Stack, Mobile & IA',
-    niveau: 3,
-    pourcentage: 78,
-    statut: 'Pratique',
-    tags: ['React Native & Expo EAS (APK)', 'Android SDK (Java)', 'Google Gemini API (Vision OCR & RAG)', 'PostgreSQL 16 / MySQL 8 / Supabase RLS', 'Webhooks HMAC Wave & Orange Money'],
+    id: 'automatisation-netops-resilience',
+    categoryId: 'securite-noc-netops',
+    roleLensId: 'securite-noc-netops',
+    tier: 'advanced',
+    nom: {
+      fr: 'Automatisation NetOps & Résilience',
+      en: 'NetOps Automation & Resilience',
+    },
+    evidenceSummary: {
+      fr: 'Moteur Python SOAR d’auto-réparation (< 10s), quarantaine IP pfSense/iptables, orchestration Bash/PowerShell, Ansible et Terraform.',
+      en: 'Python SOAR self-healing engine (< 10s), surgical pfSense/iptables IP quarantine, Bash/PowerShell scripting, Ansible, and Terraform.',
+    },
+    projectIds: [
+      'supervision-securite-remediation-proxmox',
+      'dns-hierarchique-proxmox-bind9',
+      'architecture-noc-soc-360-lab',
+    ],
+    themeIds: ['securite-noc-netops'],
+    tags: [
+      'Python SOAR & Self-Healing (< 10s)',
+      'Quarantaine IP (PF / iptables)',
+      'Bash & PowerShell',
+      'Ansible',
+      'Terraform',
+    ],
   },
 ];
+
+export function getSkillsByCategory(categoryId = 'all') {
+  if (!categoryId || categoryId === 'all') return skills;
+  return skills.filter((s) => s.categoryId === categoryId);
+}

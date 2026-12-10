@@ -1,0 +1,278 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hint {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.canvasFrame {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 245, 212, 0.24);
+  background: #080e1b;
+  overflow: hidden;
+  box-shadow: inset 0 0 24px rgba(0, 245, 212, 0.04);
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+
+.layerBand {
+  fill: rgba(18, 24, 38, 0.72);
+  stroke: rgba(32, 43, 66, 0.9);
+  stroke-width: 1;
+}
+
+.layerLabel {
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  fill: #64748b;
+}
+
+/* Edges */
+.edge {
+  stroke-width: 1.5;
+  transition: stroke 0.2s ease, opacity 0.2s ease, stroke-width 0.2s ease;
+}
+
+.edgeDim {
+  stroke: #334155;
+  opacity: 0.55;
+}
+
+.edgeActive {
+  stroke: #00f5d4;
+  stroke-width: 2;
+  opacity: 1;
+  stroke-dasharray: 5 3;
+  animation: flowPulse 1.1s linear infinite;
+}
+
+@keyframes flowPulse {
+  from {
+    stroke-dashoffset: 16;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.edgeTagBg {
+  fill: #0d1320;
+  stroke: #26324d;
+  stroke-width: 0.8;
+}
+
+.edgeTagBgActive {
+  fill: #081c24;
+  stroke: rgba(0, 245, 212, 0.65);
+}
+
+.edgeTagText {
+  font-family: var(--font-mono);
+  font-size: 7px;
+  font-weight: 600;
+  fill: #94a3b8;
+}
+
+.edgeTagTextActive {
+  fill: #00f5d4;
+}
+
+/* Interactive Nodes */
+.nodeGroup {
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.2s ease;
+}
+
+.nodeGroup:focus-visible .nodeRect {
+  stroke: #00f5d4;
+  stroke-width: 2;
+}
+
+.nodeRect {
+  fill: #121826;
+  stroke: #24304a;
+  stroke-width: 1.1;
+  transition: fill 0.2s ease, stroke 0.2s ease, filter 0.2s ease;
+}
+
+.nodeAccentBar {
+  fill: #00f5d4;
+}
+
+.accent_cyan .nodeAccentBar {
+  fill: #00f5d4;
+}
+
+.accent_blue .nodeAccentBar {
+  fill: #60a5fa;
+}
+
+.accent_amber .nodeAccentBar {
+  fill: #fbbf24;
+}
+
+.accent_emerald .nodeAccentBar {
+  fill: #34d399;
+}
+
+.accent_purple .nodeAccentBar {
+  fill: #a78bfa;
+}
+
+.nodeActive .nodeRect {
+  fill: #142234;
+  stroke: #00f5d4;
+  stroke-width: 1.7;
+  filter: drop-shadow(0 0 8px rgba(0, 245, 212, 0.24));
+}
+
+.nodeRelated .nodeRect {
+  fill: #131c2e;
+  stroke: rgba(0, 245, 212, 0.45);
+}
+
+.nodeMuted {
+  opacity: 0.68;
+}
+
+.nodeGroup:hover {
+  opacity: 1;
+}
+
+.nodeGroup:hover .nodeRect {
+  stroke: rgba(0, 245, 212, 0.85);
+}
+
+.nodeTitle {
+  font-family: var(--font-mono);
+  font-size: 9.8px;
+  font-weight: 700;
+  fill: #f8fafc;
+}
+
+.nodeSub {
+  font-family: var(--font-mono);
+  font-size: 7.8px;
+  fill: #94a3b8;
+}
+
+/* Technical Inspector Bar */
+.inspector {
+  padding: 12px 14px;
+  border-radius: 11px;
+  background: rgba(18, 24, 38, 0.94);
+  border: 1px solid rgba(0, 245, 212, 0.26);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.inspectorHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.inspectorTitleWrap {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.inspectorDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(0, 245, 212, 0.7);
+  flex-shrink: 0;
+}
+
+.inspectorTitle {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.inspectorLayer {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  color: var(--text-muted);
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.inspectorPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.inspectorPill {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: #93c5fd;
+  background: rgba(96, 165, 250, 0.12);
+  border: 1px solid rgba(96, 165, 250, 0.3);
+  border-radius: 6px;
+  padding: 2px 7px;
+}
+
+.inspectorMetric {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: rgba(0, 245, 212, 0.1);
+  border: 1px solid rgba(0, 245, 212, 0.3);
+  border-radius: 6px;
+  padding: 2px 7px;
+}
+
+.inspectorRole {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edgeActive {
+    animation: none;
+    stroke-dasharray: none;
+  }
+
+  .edge,
+  .nodeGroup,
+  .nodeRect {
+    transition: none;
+  }
+}

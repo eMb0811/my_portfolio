@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <title>CV — Mouhamet Barry | Ingénierie Cloud, DevSecOps, SOC &amp; Réseaux Télécoms</title>
+  <title>CV — Mouhamet Barry | Ingénieur Réseaux &amp; Télécommunications</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -28,22 +28,22 @@
       width: 210mm;
       min-height: 297mm;
       margin: 0 auto;
-      padding: 9mm 11mm;
-      line-height: 1.38;
-      font-size: 9.2pt;
+      padding: 6.5mm 10mm;
+      line-height: 1.26;
+      font-size: 8.3pt;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
 
     .cv-header {
       text-align: center;
-      margin-bottom: 8px;
-      padding-bottom: 6px;
+      margin-bottom: 5px;
+      padding-bottom: 4.5px;
       border-bottom: 2px solid #0f172a;
     }
 
     .name {
-      font-size: 17pt;
+      font-size: 15.5pt;
       font-weight: 800;
       color: #0f172a;
       letter-spacing: 0.02em;
@@ -51,16 +51,16 @@
     }
 
     .role {
-      font-size: 9.8pt;
+      font-size: 9pt;
       font-weight: 700;
       color: #0284c7;
-      margin-top: 2px;
+      margin-top: 1.5px;
     }
 
     .contact-row {
-      font-size: 8.3pt;
+      font-size: 7.8pt;
       color: #475569;
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
     .contact-row.links {
@@ -74,35 +74,51 @@
     }
 
     .section {
-      margin-top: 8px;
+      margin-top: 5.5px;
     }
 
     .section-title {
-      font-size: 9.8pt;
+      font-size: 8.9pt;
       font-weight: 800;
       color: #0f172a;
       text-transform: uppercase;
       letter-spacing: 0.03em;
       border-bottom: 1.5px solid #0284c7;
-      padding-bottom: 2px;
-      margin-bottom: 5px;
+      padding-bottom: 1.5px;
+      margin-bottom: 3.5px;
     }
 
     .profile-text {
-      font-size: 8.6pt;
+      font-size: 7.9pt;
       color: #1e293b;
       text-align: justify;
+      line-height: 1.28;
     }
 
-    .skills-list {
+    .skills-axes {
       display: flex;
       flex-direction: column;
       gap: 3px;
     }
 
+    .skill-axis-group {
+      padding-left: 6px;
+      border-left: 2px solid #0284c7;
+    }
+
+    .skill-axis-label {
+      font-size: 7.6pt;
+      font-weight: 800;
+      color: #0284c7;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 1px;
+    }
+
     .skill-row {
-      font-size: 8.5pt;
-      line-height: 1.32;
+      font-size: 7.7pt;
+      line-height: 1.23;
+      color: #1e293b;
     }
 
     .bullet {
@@ -118,11 +134,11 @@
     .project-list {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 3.2px;
     }
 
     .project-item {
-      line-height: 1.32;
+      line-height: 1.22;
     }
 
     .project-head {
@@ -133,40 +149,42 @@
     }
 
     .project-title {
-      font-size: 8.8pt;
+      font-size: 8.05pt;
       font-weight: 700;
       color: #0f172a;
     }
 
     .project-repo {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 7.6pt;
+      font-size: 6.9pt;
       font-weight: 600;
       color: #0284c7;
       white-space: nowrap;
     }
 
     .project-desc {
-      font-size: 8.35pt;
+      font-size: 7.65pt;
       color: #1e293b;
-      padding-left: 10px;
-      margin-top: 1px;
+      padding-left: 9px;
+      margin-top: 0.5px;
+      line-height: 1.23;
     }
 
     .edu-list {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
     }
 
     .edu-head {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
+      gap: 8px;
     }
 
     .edu-title {
-      font-size: 8.7pt;
+      font-size: 8.05pt;
       font-weight: 700;
       color: #0f172a;
     }
@@ -178,15 +196,45 @@
     }
 
     .edu-period {
-      font-size: 8.3pt;
+      font-size: 7.7pt;
       font-weight: 700;
       color: #0284c7;
+      white-space: nowrap;
     }
 
     .edu-desc {
-      font-size: 8.35pt;
+      font-size: 7.65pt;
       color: #1e293b;
-      padding-left: 10px;
+      padding-left: 9px;
+      margin-top: 0.5px;
+      line-height: 1.23;
+    }
+
+    .themes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px 8px;
+      padding-left: 9px;
+      margin-top: 2.5px;
+    }
+
+    .theme-item {
+      font-size: 7.35pt;
+      line-height: 1.22;
+      color: #1e293b;
+      padding: 3px 5px;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 3px;
+    }
+
+    .theme-code {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 6.7pt;
+      font-weight: 700;
+      color: #0284c7;
+      margin-bottom: 1px;
     }
   </style>
 </head>
@@ -194,109 +242,128 @@
 <body>
   <header class="cv-header">
     <h1 class="name">Mouhamet Barry</h1>
-    <div class="role">Ingénierie Cloud, DevSecOps, Cybersécurité SOC &amp; Réseaux Télécoms — Recherche de Stage (Fin d'études / Alternance)</div>
+    <div class="role">Ingénieur Réseaux &amp; Télécommunications — Master 1 Réseaux &amp; Télécoms · Licence Informatique (Stage PFE / Alternance)</div>
     <div class="contact-row">
       Dakar, Sénégal (Mobilité / Remote) &bull; elhadjibarry2001@gmail.com &bull; mouhamet.barry@ucad.edu.sn
     </div>
     <div class="contact-row links">
       Portfolio : <a href="https://mbarry.is-a.dev">https://mbarry.is-a.dev</a> &bull;
       GitHub : <a href="https://github.com/eMb0811">https://github.com/eMb0811</a> &bull;
-      LinkedIn : <a href="https://linkedin.com/in/mouhamed-barry-043375259">linkedin.com/in/mouhamed-barry-043375259</a>
+      LinkedIn : <a href="https://www.linkedin.com/in/mouhamed-barry-043375259">linkedin.com/in/mouhamed-barry-043375259</a>
     </div>
   </header>
 
   <section class="section">
     <h2 class="section-title">1. Profil Professionnel</h2>
     <p class="profile-text">
-      Étudiant en <strong>Master 1 Réseaux &amp; Télécommunications (UCAD)</strong> et diplômé d'une <strong>Licence en Informatique</strong>, spécialisé dans l'automatisation d'infrastructures Cloud/IaC (AWS, Terraform, Ansible, Kubernetes), l'observabilité 360° &amp; la sécurité opérationnelle SOC/SOAR (Proxmox, pfSense, Suricata, Prometheus, Grafana, Wazuh) ainsi que le développement Full-Stack/IA. Rigoureux et orienté production, je recherche un stage de fin d'études ou une alternance pour contribuer à vos projets Cloud, DevSecOps, SRE ou Réseaux.
+      Étudiant en <strong>Master 1 en Réseaux et Télécommunications (Option Réseaux, Systèmes et Services — FST, Université Cheikh Anta Diop de Dakar)</strong> et titulaire d'une <strong>Licence en Informatique (FST – UCAD)</strong>, spécialisé dans la conception, l'exploitation et la sécurisation d'infrastructures réseaux et télécoms. Mon socle technique couvre les <strong>architectures réseaux fixes, mobiles et télécoms</strong> (Cisco Catalyst 802.1Q, SDN Open vSwitch, pfSense, OpenVPN), les <strong>services réseaux critiques, systèmes et virtualisation</strong> (BIND9 DNS, ISC-DHCP, OpenLDAP, FreeRADIUS, Linux/Windows, Proxmox VE) ainsi que la <strong>sécurité réseau, supervision NOC et automatisation NetOps</strong> (Suricata IDS, Wazuh SIEM, Prometheus, Grafana, SOAR Python, Ansible/Terraform). Je recherche un stage de fin d'études ou une alternance en Ingénierie Réseaux &amp; Télécoms, Systèmes/Services ou Sécurité Réseau / NOC.
     </p>
   </section>
 
   <section class="section">
-    <h2 class="section-title">2. Compétences Techniques &amp; Outils (Par Domaine)</h2>
-    <div class="skills-list">
-      <div class="skill-row"><span class="bullet">&#9642;</span> <span class="skill-cat">Cloud, Conteneurs &amp; IaC :</span> AWS (EC2, VPC, Security Groups, ECR), Terraform (HCL), Ansible, Cloud-Init, Kubernetes (K3s, Kind, Minikube), Docker (Multi-stage, Compose, GHCR), Proxmox VE 8 (QEMU/KVM, LXC, RBAC), VMware.</div>
-      <div class="skill-row"><span class="bullet">&#9642;</span> <span class="skill-cat">CI/CD, DevSecOps &amp; Serveurs Web :</span> GitHub Actions (Pipelines CI/CD, Déploiement K8s/SSH), Trivy (Scan vulnérabilités Shift-Left), Watchtower, Caddy 2 (HTTPS Let's Encrypt), Nginx, Apache Tomcat 10, ISPConfig 3.</div>
-      <div class="skill-row"><span class="bullet">&#9642;</span> <span class="skill-cat">Cybersécurité, SOC, Observabilité &amp; AIOps :</span> Prometheus, VictoriaMetrics, Grafana (Alerting-as-Code, Dashboards), Grafana Loki, Promtail, Grafana Alloy, ClickHouse (Forensics), Suricata IDS (DPI L7), Wazuh SIEM, RSyslog, NTOPng, Blackbox/PVE/Node Exporter, AIOps (Python + Ollama LLaMA 3.2).</div>
-      <div class="skill-row"><span class="bullet">&#9642;</span> <span class="skill-cat">Réseaux, Télécoms &amp; Sécurité Périmétrique :</span> Switch Cisco Catalyst (IOS, VLAN 802.1Q, STP, OSPF/EIGRP), SDN Mininet &amp; Open vSwitch (Port Mirroring SPAN), pfSense 2.7 (Tables PF, Portail Captif, OpenVPN Site-to-Site), FreeRADIUS, OpenLDAP, DNS BIND9 Hiérarchique, ISC-DHCP, Postfix/Dovecot, Linux (Ubuntu Server, Debian 12, Netplan, iptables NAT/Firewall).</div>
-      <div class="skill-row"><span class="bullet">&#9642;</span> <span class="skill-cat">Développement Backend, Full-Stack, Mobile &amp; IA :</span> Python (Django 4.2 DRF, Flask, Scripting SRE/SOC), Java 17 / Jakarta EE 10 (Servlets, JSP, JPA/Hibernate, JAX-RS, Maven), TypeScript / Next.js 14-15 / React 19, Mobile (React Native, Expo EAS APK, Android SDK), SQL (PostgreSQL 16, MySQL 8/MariaDB, Supabase RLS, Redis), Google Gemini API (Vision OCR &amp; RAG SSE), Webhooks HMAC Wave &amp; Orange Money.</div>
+    <h2 class="section-title">2. Compétences Techniques — 9 Blocs Réseaux &amp; Télécommunications</h2>
+    <div class="skills-axes">
+      <div class="skill-axis-group">
+        <div class="skill-axis-label">Axe 1 · Architectures Réseaux Fixes, Mobiles &amp; Télécoms</div>
+        <div class="skill-row"><span class="bullet">&#9642;</span> <span class="skill-cat">Commutation LAN &amp; VLAN 802.1Q :</span> Cisco Catalyst IOS, segmentation VLAN, Trunking 802.1Q, STP PortFast, Router-on-a-Stick, OSPF/EIGRP, ACL.</div>
+        <div class="skill-row"><span class="bullet">&#9642;</span> <span class="skill-cat">Routage IP, VPN &amp; Filtrage :</span> pfSense, tunnels OpenVPN Site-to-Site, NAT/iptables, routage Linux Netplan, Portail Captif, métrologie flux NTOPng.</div>
+        <div class="skill-row"><span class="bullet">&#9642;</span> <span class="skill-cat">SDN, Réseaux Fixes/Mobiles &amp; Télécoms :</span> Open vSwitch (Port Mirroring SPAN), topologies SDN Mininet, architectures réseaux fixes/mobiles &amp; systèmes télécoms.</div>
+      </div>
+
+      <div class="skill-axis-group">
+        <div class="skill-axis-label">Axe 2 · Services Réseaux, Systèmes &amp; Virtualisation</div>
+        <div class="skill-row"><span class="bullet">&#9642;</span> <span class="skill-cat">Services DNS, DHCP &amp; AAA :</span> BIND9 hiérarchique &amp; autoritaire (délégations NS, glue records), ISC-DHCP, annuaire OpenLDAP, contrôle d'accès FreeRADIUS.</div>
+        <div class="skill-row"><span class="bullet">&#9642;</span> <span class="skill-cat">Administration Systèmes Linux &amp; Windows :</span> Debian/Ubuntu Server, Windows Server, messagerie Postfix/Dovecot, reverse proxy Nginx, SSH/SFTP, ISPConfig.</div>
+        <div class="skill-row"><span class="bullet">&#9642;</span> <span class="skill-cat">Virtualisation, Conteneurisation &amp; Cloud VPC :</span> Proxmox VE (KVM/LXC, bridges réseaux), Docker, Kubernetes (Kind), Cloud-Init, réseaux Cloud AWS VPC/EC2.</div>
+      </div>
+
+      <div class="skill-axis-group">
+        <div class="skill-axis-label">Axe 3 · Sécurité Réseau, Supervision NOC &amp; Automatisation NetOps</div>
+        <div class="skill-row"><span class="bullet">&#9642;</span> <span class="skill-cat">Détection d'Intrusions &amp; SIEM :</span> Suricata IDS (inspection DPI L7), Wazuh SIEM/HIDS, centralisation RSyslog, forensics réseau ClickHouse.</div>
+        <div class="skill-row"><span class="bullet">&#9642;</span> <span class="skill-cat">Supervision NOC &amp; Observabilité :</span> Prometheus, Grafana (Alerting-as-Code), Blackbox &amp; PVE Exporters, Grafana Alloy, VictoriaMetrics, Loki.</div>
+        <div class="skill-row"><span class="bullet">&#9642;</span> <span class="skill-cat">Automatisation NetOps &amp; Résilience :</span> Orchestration SOAR Python, auto-réparation de services, quarantaine IP dynamique (PF/iptables), Bash, PowerShell, Ansible, Terraform.</div>
+      </div>
     </div>
   </section>
 
   <section class="section">
-    <h2 class="section-title">3. Réalisations &amp; Projets Techniques Phares</h2>
+    <h2 class="section-title">3. Réalisations Clés en Réseaux, Services &amp; Sécurité NOC</h2>
     <div class="project-list">
       <div class="project-item">
         <div class="project-head">
-          <span class="project-title"><span class="bullet">&#9656;</span> Plateforme SOC/SRE, Auto-Remédiation (Self-Healing) &amp; Quarantaine IP sur Proxmox VE 8 &amp; pfSense</span>
-          <span class="project-repo">github.com/eMb0811/supervision-securite-remediation-proxmox</span>
+          <span class="project-title"><span class="bullet">&#9656;</span> Architecture Réseau Multi-VLAN Hybride Cisco Catalyst &amp; Proxmox VE</span>
+          <span class="project-repo">github.com/eMb0811/reseau-multi-vlan-proxmox</span>
         </div>
-        <p class="project-desc">Supervision temps réel (5s) de 20+ conteneurs LXC/VMs (BIND9, OpenLDAP, FreeRADIUS) via Prometheus, Blackbox/PVE Exporter et Grafana Enterprise ; démon Python calculant un score de risque (0-100), redémarrage automatique des services (&lt; 10s anti-crash-loop) et quarantaine chirurgicale d'IP sur pfSense/iptables + alertes Discord.</p>
+        <p class="project-desc">Segmentation L2/L3 hybride physique et virtualisée (Cisco Catalyst 802.1Q, STP PortFast, Trunking Proxmox), routage inter-VLAN Linux (Netplan, ISC-DHCP, NAT iptables), tunnel OpenVPN Site-to-Site sous pfSense, authentification AAA FreeRADIUS/OpenLDAP et visibilité trafic NTOPng.</p>
       </div>
 
       <div class="project-item">
         <div class="project-head">
-          <span class="project-title"><span class="bullet">&#9656;</span> Architecture NOC/SOC 360° Cloud-Native en 4 Couches</span>
+          <span class="project-title"><span class="bullet">&#9656;</span> Architecture NOC/SOC 360° Cloud-Native &amp; Télémétrie SDN</span>
           <span class="project-repo">github.com/eMb0811/architecture-noc-soc-360-lab</span>
         </div>
-        <p class="project-desc">Topologie SDN Mininet &amp; Open vSwitch avec Port Mirroring SPAN vers sonde Suricata IDS (DPI L7, détection SQLi/Scans), cluster Kubernetes (Kind), collecte Grafana Alloy vers VictoriaMetrics, Loki et ClickHouse (Forensics L7), et Grafana Alerting-as-Code.</p>
+        <p class="project-desc">Topologie SDN Mininet &amp; Open vSwitch avec Port Mirroring SPAN vers sonde Suricata IDS (DPI L7), services supervisés sous Kubernetes (Kind), pipeline unifié Grafana Alloy vers VictoriaMetrics, Loki et ClickHouse (forensics L7), et alerting déclaratif Grafana avec réponse SOAR.</p>
       </div>
 
       <div class="project-item">
         <div class="project-head">
-          <span class="project-title"><span class="bullet">&#9656;</span> Plateforme Gestion des Cotisations UCAD — Cloud Multi-Nœuds AWS &amp; DevSecOps</span>
-          <span class="project-repo">github.com/eMb0811/projet_cotisation_java</span>
+          <span class="project-title"><span class="bullet">&#9656;</span> Plateforme de Supervision NOC, Auto-Réparation &amp; Quarantaine IP (Proxmox VE &amp; pfSense)</span>
+          <span class="project-repo">github.com/eMb0811/supervision-securite-remediation-proxmox</span>
         </div>
-        <p class="project-desc">Application Jakarta EE 10 / Hibernate / PostgreSQL 16 (reçus OpenPDF, exports Excel POI, paiements Wave/OM) déployée sur AWS VPC via Terraform et Ansible sur cluster Kubernetes K3s (RollingUpdate) avec registre Amazon ECR, scan Trivy et pipeline GitHub Actions.</p>
+        <p class="project-desc">Supervision continue d'une infrastructure virtualisée multi-services (pare-feu pfSense, annuaire OpenLDAP, services DNS, nœuds NOC/SOC) via Prometheus, Blackbox/PVE Exporters et Grafana ; moteur NetOps/SOAR Python assurant scoring de risque, auto-remédiation anti-crash-loop et quarantaine IP chirurgicale PF/iptables.</p>
       </div>
 
       <div class="project-item">
         <div class="project-head">
-          <span class="project-title"><span class="bullet">&#9656;</span> Réseaux Multi-VLAN Hybride Cisco/Proxmox &amp; Infrastructure DNS Hiérarchique BIND9</span>
-          <span class="project-repo">reseau-multi-vlan-proxmox &amp; dns-hierarchique-proxmox-bind9</span>
+          <span class="project-title"><span class="bullet">&#9656;</span> Infrastructure DNS Hiérarchique &amp; Autoritaire BIND9 Automatisée</span>
+          <span class="project-repo">github.com/eMb0811/dns-hierarchique-proxmox-bind9</span>
         </div>
-        <p class="project-desc">Segmentation 802.1Q sur switch physique Cisco Catalyst 2950G et Proxmox VE, routeur Linux Ubuntu (Netplan, NAT iptables, ISC-DHCP), OpenVPN Site-to-Site pfSense, AAA FreeRADIUS/OpenLDAP, métrologie NTOPng ; automatisation Bash d'un arbre DNS mondial BIND9 sur 19 conteneurs LXC (Racine privée, 11 TLD, SLD).</p>
+        <p class="project-desc">Déploiement reproductible par orchestration Bash d'une arborescence DNS complète (serveurs racine, TLD, zones autoritaires et résolveurs) sous BIND9 et Proxmox VE : délégations NS et glue records, vérification d'intégrité de zones, résolution distribuée et continuité de service.</p>
       </div>
 
       <div class="project-item">
         <div class="project-head">
-          <span class="project-title"><span class="bullet">&#9656;</span> Portfolio Cloud-Native Auto-Hébergé &amp; Agent SRE AIOps</span>
-          <span class="project-repo">https://mbarry.is-a.dev &bull; github.com/eMb0811/my_portfolio</span>
+          <span class="project-title"><span class="bullet">&#9656;</span> Plateforme Automatisée de Services Réseaux &amp; Hébergement (ISPConfig / Cloud-Init)</span>
+          <span class="project-repo">github.com/eMb0811/infrastructure-hebergement-ispconfig</span>
         </div>
-        <p class="project-desc">Provisioning AWS EC2 (Terraform/Ansible), Docker multi-stage, GHCR, Caddy SSL, Watchtower, stack Prometheus/Loki/Promtail (masquage PII) et agent SRE Python interrogeant LLaMA 3.2 (Ollama) pour injecter des diagnostics dans Grafana.</p>
+        <p class="project-desc">Provisioning Cloud-Init d'une stack intégrée de services réseaux et systèmes Linux (Nginx, DNS BIND9, messagerie Postfix/Dovecot, accès SFTP) administrée par ISPConfig et accompagnée de scripts d'exploitation et d'audit automatisés en Bash et PowerShell.</p>
       </div>
 
       <div class="project-item">
         <div class="project-head">
-          <span class="project-title"><span class="bullet">&#9656;</span> Développement Full-Stack, Mobile &amp; IA Générative</span>
-          <span class="project-repo">eduflow &bull; liggey-jarinu &bull; senevent &bull; momo-shop</span>
+          <span class="project-title"><span class="bullet">&#9656;</span> Centralisation de Journaux &amp; Corrélation SIEM Réseau (Wazuh &amp; RSyslog)</span>
+          <span class="project-repo">Laboratoire SOC / Réseaux — FST UCAD</span>
         </div>
-        <p class="project-desc">Plateforme EdTech IA EduFlow (Hackathon Open Source × AI 2026 : Next.js 14, TypeScript, Gemini Vision OCR &amp; tuteur RAG SSE, Prisma, Docker) ; plateforme agroalimentaire Liggey-Jarinu (Django DRF, PostgreSQL, React, Webhooks HMAC Wave/OM, 22 tests Pytest) ; monorepo SénEvent (Web React Vercel + APK Android React Native Expo + Supabase RLS).</p>
+        <p class="project-desc">Pipeline de collecte sécurisée de journaux réseaux et systèmes via RSyslog vers Wazuh SIEM/HIDS : normalisation d'événements, règles de détection d'intrusions et d'anomalies d'authentification, et corrélation temps réel pour la réponse aux incidents NOC/SOC.</p>
       </div>
     </div>
   </section>
 
   <section class="section">
-    <h2 class="section-title">4. Formation Académique &amp; Distinctions</h2>
+    <h2 class="section-title">4. Formation Académique (UCAD) &amp; Langues</h2>
     <div class="edu-list">
       <div>
         <div class="edu-head">
-          <span class="edu-title"><span class="bullet">&#9642;</span> Master 1 Réseaux &amp; Télécommunications (RETEL) <span class="edu-inst">— Université Cheikh Anta Diop de Dakar (UCAD)</span></span>
+          <span class="edu-title"><span class="bullet">&#9642;</span> Master 1 en Réseaux et Télécommunications — Option Réseaux, Systèmes et Services <span class="edu-inst">— FST, Université Cheikh Anta Diop de Dakar (UCAD)</span></span>
           <span class="edu-period">2025 – Présent</span>
         </div>
-        <div class="edu-desc">Cloud Computing &amp; Networking AWS (cursus SAA-C03), Administration de services réseaux, Systèmes répartis, Réseaux Haut Débit, Dév Web &amp; Mobile.</div>
+        <div class="themes-grid">
+          <div class="theme-item"><span class="theme-code">Réseaux &amp; Télécoms</span><strong>Architectures Réseaux &amp; Télécoms</strong> — Fixes/mobiles, routage avancé, SDN &amp; systèmes télécoms.</div>
+          <div class="theme-item"><span class="theme-code">Services &amp; Cloud</span><strong>Services Réseaux &amp; Virtualisation</strong> — Linux/Windows, DNS/AAA, Proxmox VE &amp; systèmes répartis.</div>
+          <div class="theme-item"><span class="theme-code">Sécurité &amp; NOC</span><strong>Sécurité Réseau, NOC &amp; NetOps</strong> — IDS/SIEM, supervision, résilience &amp; automatisation.</div>
+        </div>
       </div>
 
       <div>
         <div class="edu-head">
-          <span class="edu-title"><span class="bullet">&#9642;</span> Licence en Informatique <span class="edu-inst">— Université Cheikh Anta Diop de Dakar (UCAD)</span></span>
+          <span class="edu-title"><span class="bullet">&#9642;</span> Licence en Informatique <span class="edu-inst">— Faculté des Sciences et Techniques (FST), Université Cheikh Anta Diop de Dakar (UCAD)</span></span>
           <span class="edu-period">2022 – 2025</span>
         </div>
-        <div class="edu-desc">Administration Systèmes Linux (LPIC-1), Réseaux &amp; Routage Cisco (VLAN, OSPF, EIGRP, ACL, IPv6), Architectures distribuées Java EE, Bases de données SQL, Dév Mobile Android.</div>
+        <div class="edu-desc">Socle complet en informatique et infrastructures : <strong>Administration Systèmes Linux (cursus LPIC-1)</strong>, <strong>Réseaux &amp; Routage Cisco</strong> (VLAN, OSPF, EIGRP, ACL, IPv6), <strong>Architectures distribuées</strong>, Génie logiciel et <strong>Bases de données relationnelles SQL</strong>.</div>
       </div>
 
-      <div class="skill-row" style="margin-top: 2px;">
-        <span class="bullet">&#9642;</span> <span class="skill-cat">Hackathon &amp; Langues :</span> Participant au <strong>Hackathon Open Source × AI 2026</strong> (Galsen DEV / Hacktoberfest Dakar) &nbsp;|&nbsp; <strong>Français :</strong> Courant &nbsp;|&nbsp; <strong>Anglais :</strong> Technique (lecture de documentation, CLI, ingénierie).
+      <div class="skill-row" style="margin-top: 1.5px;">
+        <span class="bullet">&#9642;</span> <span class="skill-cat">Langues &amp; Infrastructure Personnelle :</span> <strong>Français :</strong> Courant &nbsp;|&nbsp; <strong>Anglais :</strong> Technique &amp; Professionnel (RFC, CLI, documentation internationale) &nbsp;|&nbsp; Portfolio auto-hébergé sur AWS EC2 (Terraform, Ansible, Docker, Caddy TLS) : <strong>mbarry.is-a.dev</strong>.
       </div>
     </div>
   </section>

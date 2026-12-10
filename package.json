@@ -3,13 +3,15 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "homepage": "https://github.io",
+  "homepage": "https://mbarry.is-a.dev",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "build:cv": "node scripts/generate-cv-pdf.js",
+    "build:og": "node scripts/generate-og-card.js",
     "start": "node server.js",
     "lint": "eslint .",
+    "test": "node --test tests/*.test.mjs",
     "preview": "vite preview",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist"

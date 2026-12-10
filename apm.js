@@ -1,7 +1,29 @@
 import crypto from 'crypto';
 
 // Configuration and State
-const ADMIN_PASSWORD = process.env.ADMIN_MONITOR_PASSWORD || 'mbarry@admin2026';
+const configuredAdminPassword = (
+  process.env.ADMIN_MONITOR_PASSWORD ||
+  process.env.ADMIN_PASSWORD ||
+  ''
+).trim();
+
+let ADMIN_PASSWORD = configuredAdminPassword;
+let isAdminPasswordConfigured = Boolean(configuredAdminPassword);
+
+if (!ADMIN_PASSWORD) {
+  if (process.env.NODE_ENV === 'production') {
+    ADMIN_PASSWORD = crypto.randomBytes(32).toString('hex');
+    console.error(
+      '[APM Security] ADMIN_PASSWORD (or ADMIN_MONITOR_PASSWORD) is not set in production. Admin console authentication is disabled until configured.'
+    );
+  } else {
+    ADMIN_PASSWORD = crypto.randomBytes(16).toString('hex');
+    isAdminPasswordConfigured = true;
+    console.warn(
+      `[APM Security] ADMIN_PASSWORD not set in development. Generated ephemeral admin secret: ${ADMIN_PASSWORD}`
+    );
+  }
+}
 // Never hardcode Discord webhook URLs in source code (GitHub Secret Scanning auto-revokes public webhooks)
 let activeDiscordWebhookUrl = (process.env.DISCORD_WEBHOOK_URL || '').trim();
 
@@ -94,6 +116,9 @@ function verifyAdminToken(token) {
 }
 
 function verifyPassword(input = '') {
+  if (!isAdminPasswordConfigured || !ADMIN_PASSWORD) {
+    return false;
+  }
   const inputHash = crypto.createHash('sha256').update(String(input).trim()).digest();
   const expectedHash = crypto.createHash('sha256').update(ADMIN_PASSWORD.trim()).digest();
   return crypto.timingSafeEqual(inputHash, expectedHash);
@@ -390,8 +415,15 @@ export function apmMiddleware(req, res, next) {
   const start = performance.now();
   const url = req.url || '/';
 
-  // Do not record internal healthcheck loops
-  if (url === '/health' || url.startsWith('/api/monitor')) {
+  // Do not record internal healthcheck or public status polling loops
+  const pathname = url.split('?')[0];
+  if (
+    pathname === '/health' ||
+    pathname === '/api/status' ||
+    pathname === '/my_portfolio/api/status' ||
+    pathname.startsWith('/api/monitor') ||
+    pathname.startsWith('/my_portfolio/api/monitor')
+  ) {
     return next();
   }
 
@@ -437,6 +469,34 @@ export function apmMiddleware(req, res, next) {
   });
 
   next();
+}
+
+// Compute median latency (p50) rounded to 1 decimal place, or 0 if empty
+function computeMedianLatency(latencies) {
+  if (!Array.isArray(latencies) || latencies.length === 0) {
+    return 0;
+  }
+  const sorted = [...latencies].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  const median =
+    sorted.length % 2 === 0 ? (sorted[mid - 1] + sorted[mid]) / 2 : sorted[mid];
+  return Math.round(median * 10) / 10;
+}
+
+// Zero-PII public operational status (strict allowlist: no IPs, sessions, routes, or secrets)
+export function getPublicStatus() {
+  const isVercel = Boolean(process.env.VERCEL);
+  return {
+    status: 'operational',
+    uptimeSeconds: Math.max(0, Math.floor((Date.now() - startTime) / 1000)),
+    p50LatencyMs: computeMedianLatency(metrics.latencies),
+    region:
+      process.env.VERCEL_REGION ||
+      process.env.DEPLOY_REGION ||
+      (isVercel ? 'vercel-edge' : 'vercel-edge'),
+    stack: ['Vercel Edge', 'HTTPS TLS', 'React 19', 'Vite 8', 'Node.js API'],
+    timestamp: new Date().toISOString(),
+  };
 }
 
 // Get APM Statistics Snapshot

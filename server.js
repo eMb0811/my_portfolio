@@ -3,13 +3,20 @@ import nodemailer from 'nodemailer';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import 'dotenv/config';
-import { apmMiddleware, handleApmApi } from './apm.js';
+import { apmMiddleware, getPublicStatus, handleApmApi } from './apm.js';
 
-const app = express();
+export const app = express();
 const PORT = process.env.PORT || 80;
 
 app.use(express.json());
 app.use(apmMiddleware);
+
+// Zero-PII Public Status Endpoint (read-only CORS for GitHub Pages fallback)
+app.get(['/api/status', '/my_portfolio/api/status'], (_req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  return res.status(200).json(getPublicStatus());
+});
 
 // APM & Live Visitors Monitoring API
 app.use(['/api/monitor', '/my_portfolio/api/monitor'], (req, res) => {
@@ -19,16 +26,33 @@ app.use(['/api/monitor', '/my_portfolio/api/monitor'], (req, res) => {
 const GMAIL_USER = process.env.GMAIL_USER || 'elhadjibarry2001@gmail.com';
 const GMAIL_APP_PASSWORD = process.env.GMAIL_APP_PASSWORD;
 
-app.post(['/api/contact', '/my_portfolio/api/contact'], async (req, res) => {
-  const { nom, email, message } = req.body || {};
+export function escapeHtml(value = '') {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
 
-  if (!nom || !email || !message) {
+export function sanitizeHeaderValue(value = '') {
+  return String(value).replace(/[\r\n]+/g, ' ').trim();
+}
+
+app.post(['/api/contact', '/my_portfolio/api/contact'], async (req, res) => {
+  const { nom, name, email, subject, intent, message } = req.body || {};
+  const senderName = String(nom ?? name ?? '').trim();
+  const senderEmail = String(email ?? '').trim();
+  const senderIntent = String(subject ?? intent ?? '').trim();
+  const senderMessage = String(message ?? '').trim();
+
+  if (!senderName || !senderEmail || !senderMessage) {
     return res.status(400).json({ error: 'Veuillez renseigner tous les champs obligatoires (nom, email, message).' });
   }
 
   // Basic email syntax check
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailRegex.test(email)) {
+  if (!emailRegex.test(senderEmail)) {
     return res.status(400).json({ error: 'Veuillez renseigner une adresse email valide.' });
   }
 
@@ -36,6 +60,16 @@ app.post(['/api/contact', '/my_portfolio/api/contact'], async (req, res) => {
     console.error('Erreur: Variable GMAIL_APP_PASSWORD non configurée.');
     return res.status(500).json({ error: 'Configuration email non initialisée sur le serveur.' });
   }
+
+  const safeName = escapeHtml(senderName);
+  const safeEmail = escapeHtml(senderEmail);
+  const safeIntent = escapeHtml(senderIntent);
+  const safeMessage = escapeHtml(senderMessage);
+  const headerName = sanitizeHeaderValue(senderName);
+  const headerIntent = sanitizeHeaderValue(senderIntent);
+  const emailSubject = headerIntent
+    ? `[Portfolio Contact · ${headerIntent}] Nouveau message de ${headerName}`
+    : `[Portfolio Contact] Nouveau message de ${headerName}`;
 
   try {
     const transporter = nodemailer.createTransport({
@@ -49,9 +83,9 @@ app.post(['/api/contact', '/my_portfolio/api/contact'], async (req, res) => {
     await transporter.sendMail({
       from: `"Portfolio - Contact" <${GMAIL_USER}>`,
       to: GMAIL_USER,
-      replyTo: email,
-      subject: `[Portfolio Contact] Nouveau message de ${nom}`,
-      text: `Nouveau message reçu depuis le formulaire de contact du Portfolio :\n\nNom: ${nom}\nEmail: ${email}\n\nMessage:\n${message}`,
+      replyTo: sanitizeHeaderValue(senderEmail),
+      subject: emailSubject,
+      text: `Nouveau message reçu depuis le formulaire de contact du Portfolio :\n\nNom: ${senderName}\nEmail: ${senderEmail}${senderIntent ? `\nSujet / Intention: ${senderIntent}` : ''}\n\nMessage:\n${senderMessage}`,
       html: `
         <!DOCTYPE html>
         <html>
@@ -80,15 +114,16 @@ app.post(['/api/contact', '/my_portfolio/api/contact'], async (req, res) => {
             <div class="body">
               <div class="field">
                 <div class="label">Expéditeur</div>
-                <div class="value">${nom}</div>
+                <div class="value">${safeName}</div>
               </div>
               <div class="field">
                 <div class="label">Email de réponse</div>
-                <div class="value"><a href="mailto:${email}" style="color: #0284c7; text-decoration: none;">${email}</a></div>
+                <div class="value"><a href="mailto:${safeEmail}" style="color: #0284c7; text-decoration: none;">${safeEmail}</a></div>
               </div>
+              ${safeIntent ? `<div class="field"><div class="label">Objet / Intention</div><div class="value">${safeIntent}</div></div>` : ''}
               <div class="field">
                 <div class="label">Message</div>
-                <div class="msgBox">${message}</div>
+                <div class="msgBox">${safeMessage}</div>
               </div>
             </div>
             <div class="footer">
@@ -108,7 +143,8 @@ app.post(['/api/contact', '/my_portfolio/api/contact'], async (req, res) => {
 });
 
 // Serve frontend static assets
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 const distPath = path.join(__dirname, 'dist');
 
 app.use('/my_portfolio', express.static(distPath));
@@ -119,6 +155,11 @@ app.use((req, res) => {
   res.sendFile(path.join(distPath, 'index.html'));
 });
 
-app.listen(PORT, '0.0.0.0', () => {
-  console.log(`Serveur portfolio en écoute sur http://0.0.0.0:${PORT}`);
-});
+const isMainModule =
+  Boolean(process.argv[1]) && path.resolve(process.argv[1]) === __filename;
+
+if (isMainModule) {
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Serveur portfolio en écoute sur http://0.0.0.0:${PORT}`);
+  });
+}

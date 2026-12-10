@@ -1,24 +1,24 @@
 .about {
   max-width: var(--container);
   margin: 0 auto;
-  padding: 110px 24px;
+  padding: 88px 24px;
 }
 
 .aboutLayout {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 48px;
+  gap: 44px;
   align-items: start;
 }
 
 @media (min-width: 992px) {
   .aboutLayout {
-    grid-template-columns: 320px 1fr;
-    gap: 56px;
+    grid-template-columns: 300px 1fr;
+    gap: 48px;
   }
 }
 
-/* Left Profile Card (Stitch style) */
+/* Left Sticky Profile Card */
 .profileWrapper {
   position: relative;
 }
@@ -85,7 +85,7 @@
 
 .profileRole {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--accent);
   margin-bottom: 22px;
 }
@@ -103,26 +103,30 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.82rem;
+  gap: 10px;
+  font-size: 0.81rem;
 }
 
 .metaLabel {
   color: var(--text-muted);
+  flex-shrink: 0;
 }
 
 .metaValue {
   color: var(--text);
   font-weight: 500;
+  text-align: right;
 }
 
 .metaStatus {
   color: #34D399;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 600;
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  text-align: right;
 }
 
 .statusDot {
@@ -131,6 +135,7 @@
   border-radius: 50%;
   background: #34D399;
   box-shadow: 0 0 8px #34D399;
+  flex-shrink: 0;
 }
 
 .profileSocials {
@@ -204,56 +209,128 @@
 .text {
   font-family: var(--font-body);
   color: var(--text-muted);
-  font-size: 1.02rem;
+  font-size: 1rem;
   line-height: 1.8;
 }
 
 .text + .text {
-  margin-top: 18px;
+  margin-top: 16px;
+}
+
+.focusHeader {
+  margin-top: 44px;
+  margin-bottom: 18px;
 }
 
 .subtitle {
   font-family: var(--font-mono);
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   color: var(--accent);
-  margin-top: 48px;
-  margin-bottom: 20px;
+  margin-top: 44px;
+  margin-bottom: 18px;
+}
+
+.focusHeader .subtitle {
+  margin-top: 0;
+  margin-bottom: 6px;
+}
+
+.focusHint {
+  font-size: 0.85rem;
+  color: var(--text-muted);
 }
 
 .piliersGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
-  margin-bottom: 40px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 36px;
 }
 
 .pilierCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 20px;
+  padding: 16px 18px;
+  color: var(--text);
   transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .pilierCard:hover {
   transform: translateY(-3px);
   border-color: var(--accent);
-  box-shadow: 0 8px 24px rgba(0, 245, 212, 0.1);
+  box-shadow: 0 8px 24px rgba(0, 245, 212, 0.12);
+}
+
+.pilierTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.pilierDomainTag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: rgba(0, 245, 212, 0.08);
+  border: 1px solid rgba(0, 245, 212, 0.24);
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.tierCore {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: #34D399;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .pilierTitle {
-  font-family: var(--font-mono);
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--accent);
-  margin-bottom: 10px;
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+  line-height: 1.35;
 }
 
 .pilierDesc {
   font-family: var(--font-body);
-  font-size: 0.86rem;
+  font-size: 0.83rem;
   color: var(--text-muted);
-  line-height: 1.6;
+  line-height: 1.56;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1;
+}
+
+.pilierLink {
+  margin-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--accent);
+  transition: gap 0.2s ease;
+}
+
+.pilierCard:hover .pilierLink {
+  gap: 9px;
 }
 
 .parcours {
@@ -290,12 +367,12 @@
 .parcoursDiplome {
   color: var(--text);
   font-size: 1rem;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .parcoursEtablissement {
   font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-size: 0.83rem;
   color: var(--accent);
 }
 
@@ -305,11 +382,33 @@
   line-height: 1.6;
 }
 
+.curriculumCta {
+  margin-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: rgba(0, 245, 212, 0.08);
+  border: 1px solid rgba(0, 245, 212, 0.35);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.curriculumCta:hover {
+  background: rgba(0, 245, 212, 0.16);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
-  margin-top: 40px;
+  margin-top: 38px;
 }
 
 .btnPrimary {
@@ -352,18 +451,30 @@
   transform: translateY(-1px);
 }
 
+@media (max-width: 1140px) and (min-width: 992px) {
+  .piliersGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 780px) {
+  .piliersGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 640px) {
   .about {
-    padding: 40px 16px 45px;
+    padding: 44px 16px 48px;
   }
 
   .aboutLayout {
     gap: 28px;
   }
 
-  .subtitle {
+  .subtitle,
+  .focusHeader {
     margin-top: 32px;
-    margin-bottom: 16px;
   }
 
   .profileCard {
@@ -371,7 +482,6 @@
   }
 
   .piliersGrid {
-    grid-template-columns: 1fr;
     gap: 12px;
     margin-bottom: 28px;
   }
@@ -407,6 +517,9 @@
     align-items: flex-start;
     gap: 2px;
   }
+
+  .metaValue,
+  .metaStatus {
+    text-align: left;
+  }
 }
-
-

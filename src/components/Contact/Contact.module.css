@@ -94,7 +94,7 @@
 .subtitle {
   font-size: 0.95rem;
   color: var(--text-muted);
-  max-width: 580px;
+  max-width: 600px;
   margin: 0 auto;
   line-height: 1.65;
 }
@@ -115,8 +115,35 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 10px;
   margin-top: 20px;
+}
+
+.copyPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 9999px;
+  background: rgba(0, 245, 212, 0.08);
+  border: 1px solid rgba(0, 245, 212, 0.35);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.copyPill:hover {
+  background: rgba(0, 245, 212, 0.16);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.copyPillSuccess {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: #34D399;
+  color: #34D399;
 }
 
 .socialPill {
@@ -142,15 +169,72 @@
   transform: translateY(-1px);
 }
 
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .form {
-  max-width: 520px;
+  max-width: 560px;
   width: 100%;
-  margin: 36px auto 0;
+  margin: 32px auto 0;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
   position: relative;
   z-index: 10;
+}
+
+/* Recruiter Intent Chips */
+.intentBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.intentLabel {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-dim);
+}
+
+.intentChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.intentChip {
+  padding: 7px 13px;
+  border-radius: 9999px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.intentChip:hover:not(:disabled) {
+  border-color: rgba(0, 245, 212, 0.55);
+  color: var(--accent);
+  background: rgba(0, 245, 212, 0.06);
+}
+
+.intentChipActive {
+  background: rgba(0, 245, 212, 0.14);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 700;
+  box-shadow: 0 0 14px rgba(0, 245, 212, 0.16);
 }
 
 .field {
@@ -179,7 +263,7 @@
 
 .field input::placeholder,
 .field textarea::placeholder {
-  color: rgba(148, 163, 184, 0.4);
+  color: rgba(148, 163, 184, 0.45);
 }
 
 .field input:focus,
@@ -190,7 +274,7 @@
 }
 
 .field textarea {
-  min-height: 120px;
+  min-height: 132px;
   resize: vertical;
 }
 
@@ -371,7 +455,8 @@
     gap: 8px;
   }
 
-  .socialPill {
+  .socialPill,
+  .copyPill {
     width: 100%;
     justify-content: center;
   }
@@ -387,4 +472,3 @@
     padding: 13px 18px;
   }
 }
-

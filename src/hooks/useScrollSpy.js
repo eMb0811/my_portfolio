@@ -1,13 +1,12 @@
 import { useEffect, useState } from 'react';
-
-const SECTION_IDS = ['home', 'about', 'skills', 'projects', 'contact'];
+import { SECTION_IDS } from '../data/sections.js';
 
 /**
  * Tracks page scroll progress (0..1) and the currently visible section ID
  * for the slim progress bar and Navbar active-link highlight.
  */
 function useScrollSpy() {
-  const [activeSection, setActiveSection] = useState('home');
+  const [activeSection, setActiveSection] = useState(SECTION_IDS[0] || 'home');
   const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
@@ -22,7 +21,7 @@ function useScrollSpy() {
 
       // Determine active section based on viewport anchor (30% from top)
       const anchor = scrollTop + window.innerHeight * 0.3;
-      let current = 'home';
+      let current = SECTION_IDS[0] || 'home';
 
       for (const id of SECTION_IDS) {
         const el = document.getElementById(id);

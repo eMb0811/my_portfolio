@@ -2,9 +2,9 @@
   background: var(--surface);
   border: 1px solid var(--border-subtle);
   border-radius: 16px;
-  padding: 18px 20px;
+  padding: 20px;
   display: flex;
-  align-items: center;
+  flex-direction: column;
   justify-content: space-between;
   gap: 16px;
   transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
@@ -18,166 +18,225 @@
   box-shadow: 0 12px 30px rgba(0, 245, 212, 0.08);
 }
 
-.card:hover .gaugeProgress {
-  filter: drop-shadow(0 0 6px rgba(0, 245, 212, 0.8));
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
 }
 
-.card:hover .countText {
-  color: var(--accent);
-}
-
-.info {
+.headerRow {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  flex: 1;
-  min-width: 0;
-}
-
-.titleRow {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
 }
 
 .nom {
   font-family: var(--font-body);
-  font-size: 0.95rem;
-  font-weight: 600;
+  font-size: 0.99rem;
+  font-weight: 700;
   color: #ffffff;
   margin: 0;
-  line-height: 1.35;
+  line-height: 1.38;
 }
 
-.statutBadge {
+/* Proof-Backed Mastery Tier Badge */
+.tierBadge {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 8px;
   align-self: flex-start;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 600;
-  border-radius: 4px;
-  padding: 2px 8px;
-  letter-spacing: 0.2px;
+  border-radius: 6px;
+  padding: 3px 9px;
+  letter-spacing: 0.02em;
 }
 
-.dot {
-  font-size: 0.55rem;
+.tierSignal {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 10px;
 }
 
-.badgeOperationnel {
+.tierBar {
+  width: 3px;
+  border-radius: 1px;
+  background: rgba(148, 163, 184, 0.28);
+}
+
+.tierBar:nth-child(1) {
+  height: 4px;
+}
+.tierBar:nth-child(2) {
+  height: 6px;
+}
+.tierBar:nth-child(3) {
+  height: 8px;
+}
+.tierBar:nth-child(4) {
+  height: 10px;
+}
+
+.tierBarFilled {
+  background: currentColor;
+}
+
+.tierAdvanced {
   color: var(--accent);
-  background: rgba(0, 245, 212, 0.12);
-  border: 1px solid rgba(0, 245, 212, 0.3);
+  background: rgba(0, 245, 212, 0.1);
+  border: 1px solid rgba(0, 245, 212, 0.32);
 }
 
-.badgePratique {
+.tierOperational {
+  color: #34D399;
+  background: rgba(52, 211, 153, 0.1);
+  border: 1px solid rgba(52, 211, 153, 0.32);
+}
+
+.tierPractical {
   color: #60A5FA;
-  background: rgba(96, 165, 250, 0.12);
-  border: 1px solid rgba(96, 165, 250, 0.3);
+  background: rgba(96, 165, 250, 0.11);
+  border: 1px solid rgba(96, 165, 250, 0.32);
+}
+
+.tierMrt1 {
+  color: #C4B5FD;
+  background: rgba(167, 139, 250, 0.12);
+  border: 1px solid rgba(167, 139, 250, 0.34);
+}
+
+.evidenceText {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.55;
 }
 
 .tags {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 2px;
 }
 
 .tag {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--text-dim);
+  font-size: 0.69rem;
+  color: var(--text-secondary);
   background: var(--bg);
   border: 1px solid var(--border-subtle);
-  border-radius: 4px;
-  padding: 2px 8px;
-  line-height: 1.2;
+  border-radius: 5px;
+  padding: 3px 8px;
+  line-height: 1.25;
 }
 
-.gaugeContainer {
-  position: relative;
-  width: 64px;
-  height: 64px;
-  flex-shrink: 0;
+/* Interactive Proof Footer */
+.proofFooter {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 13px;
+  border-top: 1px solid rgba(32, 43, 66, 0.58);
+  position: relative;
+  z-index: 3;
 }
 
-.svgGauge {
-  width: 100%;
-  height: 100%;
-  transform: rotate(-90deg);
-}
-
-.gaugeBg {
-  fill: none;
-  stroke: rgba(34, 49, 77, 0.6);
-  stroke-width: 5;
-}
-
-.gaugeProgress {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 5;
-  stroke-dasharray: 163.36;
-  stroke-linecap: round;
-  transition: stroke-dashoffset 1.2s cubic-bezier(0.25, 1, 0.5, 1), filter 0.3s ease;
-}
-
-.gaugePratique {
-  stroke: #60A5FA;
-}
-
-.card:hover .gaugePratique {
-  filter: drop-shadow(0 0 6px rgba(96, 165, 250, 0.8));
-}
-
-.gaugeValue {
-  position: absolute;
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  pointer-events: none;
-}
-
-.countText {
-  font-family: var(--font-mono);
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: var(--text);
-  transition: color 0.25s ease;
-}
-
-.percentSymbol {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
+.evidenceBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: rgba(0, 245, 212, 0.08);
+  border: 1px solid rgba(0, 245, 212, 0.28);
   color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
   font-weight: 600;
-  margin-left: 1px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
-@media (max-width: 400px) {
+.evidenceBtn:hover {
+  background: rgba(0, 245, 212, 0.16);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.evidenceBtn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.proofIcon {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.proofArrow {
+  transition: transform 0.2s var(--ease-out-expo);
+}
+
+.evidenceBtn:hover .proofArrow {
+  transform: translateX(3px);
+}
+
+.themeLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.themeBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.themeBtn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(0, 245, 212, 0.08);
+}
+
+.themeBtn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.themeName {
+  font-weight: 600;
+}
+
+.ueCode {
+  color: var(--text-muted);
+  font-size: 0.64rem;
+  padding-left: 6px;
+  border-left: 1px solid var(--border);
+}
+
+@media (max-width: 480px) {
   .card {
-    padding: 14px 14px;
-    gap: 12px;
+    padding: 16px;
+    gap: 14px;
   }
 
   .nom {
-    font-size: 0.9rem;
+    font-size: 0.94rem;
   }
 
-  .gaugeContainer {
-    width: 54px;
-    height: 54px;
-  }
-
-  .countText {
-    font-size: 0.8rem;
+  .ueCode {
+    display: none;
   }
 }
-
-
-

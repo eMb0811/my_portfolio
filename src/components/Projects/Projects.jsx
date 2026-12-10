@@ -1,66 +1,125 @@
 import { useCallback, useMemo, useState } from 'react';
-import { projects, categoriesProjects } from '../../data/projects.js';
+import {
+  roleLenses,
+  githubProjectsCount,
+  labProjectsCount,
+  getProjectById,
+  getRoleLensById,
+  getProjectsByRoleLens,
+} from '../../data/projects.js';
+import { getThemeById } from '../../data/curriculum.js';
+import { useLanguage } from '../../i18n/LanguageContext.jsx';
+import { GitHubIcon } from '../common/Icons.jsx';
 import ProjectCard from './ProjectCard.jsx';
 import ProjectDrawer from './ProjectDrawer.jsx';
 import styles from './Projects.module.css';
 import useReveal from '../../hooks/useReveal.js';
 import { trackEvent } from '../../utils/telemetry.js';
 
-function Projects() {
+function Projects({
+  activeRoleLens,
+  onRoleLensChange,
+  selectedProjectId,
+  onSelectProject,
+  onSelectTheme,
+} = {}) {
   const [ref, visible] = useReveal();
-  const [activeCategory, setActiveCategory] = useState('Tous');
-  const [showAll, setShowAll] = useState(false);
-  const [selectedProject, setSelectedProject] = useState(null);
+  const { t, pick } = useLanguage();
 
-  // In "Tous", place the 6 flagship projects first for clean reading hierarchy
-  const categoryProjects = useMemo(() => {
-    if (activeCategory === 'Tous') {
-      const featured = projects.filter((p) => p.featured);
-      const others = projects.filter((p) => !p.featured);
-      return [...featured, ...others];
-    }
-    return projects.filter((p) => p.categorie === activeCategory);
-  }, [activeCategory]);
+  const [internalRoleLens, setInternalRoleLens] = useState('all');
+  const [internalSelectedId, setInternalSelectedId] = useState(null);
 
-  const isAllTab = activeCategory === 'Tous';
-  const featuredCount = useMemo(
-    () => projects.filter((p) => p.featured).length,
-    []
+  const currentRoleLens = activeRoleLens !== undefined ? activeRoleLens : internalRoleLens;
+  const currentSelectedId =
+    selectedProjectId !== undefined ? selectedProjectId : internalSelectedId;
+
+  const activeLens = useMemo(() => getRoleLensById(currentRoleLens), [currentRoleLens]);
+
+  const filteredProjects = useMemo(
+    () => getProjectsByRoleLens(activeLens.id),
+    [activeLens.id]
   );
-  const hiddenCount = projects.length - featuredCount;
 
-  const displayedProjects =
-    isAllTab && !showAll
-      ? categoryProjects.slice(0, featuredCount)
-      : categoryProjects;
+  const selectedProject = useMemo(
+    () => (currentSelectedId ? getProjectById(currentSelectedId) : null),
+    [currentSelectedId]
+  );
 
-  const getCategoryCount = (cat) => {
-    if (cat === 'Tous') return projects.length;
-    return projects.filter((p) => p.categorie === cat).length;
-  };
-
-  const handleCategoryChange = (cat) => {
-    setActiveCategory(cat);
-    if (cat !== 'Tous') {
-      setShowAll(false);
+  const drawerProjectsList = useMemo(() => {
+    if (!selectedProject) return filteredProjects;
+    if (filteredProjects.some((p) => p.id === selectedProject.id)) {
+      return filteredProjects;
     }
-  };
+    return getProjectsByRoleLens('all');
+  }, [filteredProjects, selectedProject]);
 
-  const handleSelectProject = (project) => {
-    setSelectedProject(project);
-    trackEvent('PROJECT_VIEW', `Fiche projet : ${project.titre}`, {
-      id: project.id,
-      categorie: project.categorie,
-    });
-  };
+  const correlatedThemes = useMemo(
+    () => (activeLens.themeIds || []).map((id) => getThemeById(id)).filter(Boolean),
+    [activeLens]
+  );
+
+  const handleRoleLensSelect = useCallback(
+    (lensId) => {
+      if (activeRoleLens === undefined) {
+        setInternalRoleLens(lensId);
+      }
+      onRoleLensChange?.(lensId);
+      trackEvent('PROJECT_FILTER', `Axe Réseaux & Télécoms : ${lensId}`, { roleLens: lensId });
+    },
+    [activeRoleLens, onRoleLensChange]
+  );
+
+  const handleOpenProject = useCallback(
+    (project) => {
+      if (!project) return;
+      if (selectedProjectId === undefined) {
+        setInternalSelectedId(project.id);
+      }
+      onSelectProject?.(project.id);
+      trackEvent('PROJECT_VIEW', `Fiche projet : ${pick(project.titre)}`, {
+        id: project.id,
+        roleLens: project.primaryRoleLens,
+        sourceType: project.sourceType,
+      });
+    },
+    [selectedProjectId, onSelectProject, pick]
+  );
 
   const handleCloseDrawer = useCallback(() => {
-    setSelectedProject(null);
-  }, []);
+    if (selectedProjectId === undefined) {
+      setInternalSelectedId(null);
+    }
+    onSelectProject?.(null);
+  }, [selectedProjectId, onSelectProject]);
 
-  const handleNavigateDrawer = useCallback((nextProject) => {
-    setSelectedProject(nextProject);
-  }, []);
+  const handleNavigateDrawer = useCallback(
+    (nextProject) => {
+      if (!nextProject) return;
+      if (selectedProjectId === undefined) {
+        setInternalSelectedId(nextProject.id);
+      }
+      onSelectProject?.(nextProject.id);
+      trackEvent('PROJECT_VIEW', `Fiche projet : ${pick(nextProject.titre)}`, {
+        id: nextProject.id,
+        roleLens: nextProject.primaryRoleLens,
+        sourceType: nextProject.sourceType,
+      });
+    },
+    [selectedProjectId, onSelectProject, pick]
+  );
+
+  const handleThemeJump = useCallback(
+    (themeId) => {
+      if (!themeId) return;
+      trackEvent('CURRICULUM_JUMP', `Projet -> Domaine : ${themeId}`, { themeId });
+      if (onSelectTheme) {
+        onSelectTheme(themeId);
+        return;
+      }
+      document.getElementById('curriculum')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    },
+    [onSelectTheme]
+  );
 
   return (
     <section
@@ -71,77 +130,118 @@ function Projects() {
       <div className={styles.header}>
         <div>
           <div className={styles.sectionBadge}>
-            <span className={styles.badgeNum}>03.</span> RÉALISATIONS &amp; ARCHITECTURES
+            <span className={styles.badgeNum}>03.</span> {t('projects.badge')}
           </div>
-          <h2 className={styles.title}>Projets Cloud, DevSecOps, SOC &amp; Réseaux</h2>
+          <h2 className={styles.title}>{t('projects.title')}</h2>
         </div>
         <p className={styles.headerDesc}>
-          13 projets et laboratoires d’ingénierie classés par domaine. Cliquez sur une carte pour explorer son architecture complète, ses choix techniques et ses liens.
+          {t('projects.subtitle', {
+            githubCount: githubProjectsCount,
+            labCount: labProjectsCount,
+          })}
         </p>
       </div>
 
-      <div className={styles.filters} role="tablist" aria-label="Filtrer les projets par domaine">
-        {categoriesProjects.map((cat) => {
-          const isActive = activeCategory === cat;
-          const count = getCategoryCount(cat);
+      {/* 4 Network & Telecom Filter Tabs */}
+      <div className={styles.filters} role="tablist" aria-label={t('projects.filterAria')}>
+        {roleLenses.map((lens) => {
+          const isActive = activeLens.id === lens.id;
+          const count = getProjectsByRoleLens(lens.id).length;
           return (
             <button
-              key={cat}
+              key={lens.id}
               type="button"
               role="tab"
               aria-selected={isActive}
               className={`${styles.filterBtn} ${isActive ? styles.filterActive : ''}`}
-              onClick={() => handleCategoryChange(cat)}
+              onClick={() => handleRoleLensSelect(lens.id)}
             >
-              <span>{cat}</span>
+              <span>{pick(lens.label)}</span>
               <span className={styles.filterCount}>{count}</span>
             </button>
           );
         })}
       </div>
 
+      {/* Dynamic Axis Fit Summary Strip */}
+      <div className={styles.roleFitBar} aria-live="polite">
+        <div className={styles.roleFitMain}>
+          <span className={styles.roleFitCount}>
+            {t('projects.roleFitProjects', { count: filteredProjects.length })}
+          </span>
+          <p className={styles.roleFitSummary}>{pick(activeLens.summary)}</p>
+        </div>
+
+        <div className={styles.roleFitMeta}>
+          {correlatedThemes.length > 0 && (
+            <div className={styles.roleFitGroup}>
+              <span className={styles.roleFitLabel}>{t('projects.roleFitThemesLabel')}</span>
+              <div className={styles.roleFitChips}>
+                {correlatedThemes.map((theme) => (
+                  <button
+                    key={theme.id}
+                    type="button"
+                    className={styles.roleFitThemeBtn}
+                    onClick={() => handleThemeJump(theme.id)}
+                    title={t('projects.drawer.jumpToThemeTitle')}
+                  >
+                    <span>{pick(theme.shortTitle)}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {activeLens.coreStack && activeLens.coreStack.length > 0 && (
+            <div className={styles.roleFitGroup}>
+              <span className={styles.roleFitLabel}>{t('projects.roleFitStackLabel')}</span>
+              <div className={styles.roleFitChips}>
+                {activeLens.coreStack.map((tech) => (
+                  <span key={tech} className={styles.roleFitStackPill}>
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* 6-Card Focused Network & Telecom Grid */}
       <div className={styles.grid}>
-        {displayedProjects.map((project, index) => (
+        {filteredProjects.map((project, index) => (
           <ProjectCard
-            key={`${activeCategory}-${project.id}`}
+            key={`${activeLens.id}-${project.id}`}
             project={project}
             index={index}
             isVisible={visible}
-            onSelect={handleSelectProject}
+            onSelect={handleOpenProject}
+            onSelectTheme={handleThemeJump}
           />
         ))}
       </div>
 
-      {isAllTab && hiddenCount > 0 && (
-        <div className={styles.expandRow}>
-          <span className={styles.expandLine} aria-hidden="true" />
-          <button
-            type="button"
-            className={styles.expandBtn}
-            onClick={() => setShowAll((prev) => !prev)}
-            aria-expanded={showAll}
-            aria-label={showAll ? 'Replier la liste des projets' : 'Déplier tous les projets'}
-            title={showAll ? 'Replier' : 'Déplier'}
-          >
-            <svg
-              className={`${styles.expandChevron} ${showAll ? styles.expandChevronUp : ''}`}
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
-            </svg>
-          </button>
-          <span className={styles.expandLine} aria-hidden="true" />
-        </div>
-      )}
+      {/* Discreet External GitHub Repositories Footer */}
+      <div className={styles.githubFooter}>
+        <p className={styles.githubFooterText}>{t('projects.allGithubPrompt')}</p>
+        <a
+          href="https://github.com/eMb0811?tab=repositories"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.githubFooterLink}
+          onClick={() => trackEvent('PROJECTS_GITHUB_ALL', 'Voir tous les dépôts GitHub')}
+        >
+          <GitHubIcon size={15} />
+          <span>{t('projects.allGithubCta')}</span>
+        </a>
+      </div>
 
       <ProjectDrawer
         project={selectedProject}
-        projectsList={categoryProjects}
+        projectsList={drawerProjectsList}
         onClose={handleCloseDrawer}
         onNavigate={handleNavigateDrawer}
+        onSelectTheme={handleThemeJump}
       />
     </section>
   );

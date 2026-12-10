@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react';
 import styles from './BackToTop.module.css';
+import { useLanguage } from '../../i18n/LanguageContext.jsx';
 
 function BackToTop() {
+  const { t } = useLanguage();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -9,7 +11,8 @@ function BackToTop() {
       setVisible(window.scrollY > 300);
     }
 
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
@@ -22,9 +25,10 @@ function BackToTop() {
 
   return (
     <button
+      type="button"
       onClick={scrollToTop}
       className={`${styles.button} ${visible ? styles.buttonVisible : ''}`}
-      aria-label="Remonter en haut"
+      aria-label={t('common.backToTop')}
       aria-hidden={!visible}
       tabIndex={visible ? 0 : -1}
     >

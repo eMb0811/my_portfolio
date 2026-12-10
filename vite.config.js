@@ -1,7 +1,7 @@
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import nodemailer from 'nodemailer'
-import { apmMiddleware, handleApmApi } from './apm.js'
+import { apmMiddleware, getPublicStatus, handleApmApi } from './apm.js'
 
 function monitoringApiDevPlugin() {
   return {
@@ -9,6 +9,17 @@ function monitoringApiDevPlugin() {
     configureServer(server) {
       server.middlewares.use(apmMiddleware);
       server.middlewares.use((req, res, next) => {
+        const pathname = (req.url || '').split('?')[0];
+        if (
+          req.method === 'GET' &&
+          (pathname === '/api/status' || pathname === '/my_portfolio/api/status')
+        ) {
+          res.statusCode = 200;
+          res.setHeader('Content-Type', 'application/json');
+          res.setHeader('Cache-Control', 'no-store');
+          res.setHeader('Access-Control-Allow-Origin', '*');
+          return res.end(JSON.stringify(getPublicStatus()));
+        }
         if (req.url?.includes('/api/monitor')) {
           return handleApmApi(req, res);
         }
@@ -89,5 +100,5 @@ function contactApiDevPlugin() {
 
 export default defineConfig(({ mode }) => ({
   plugins: [react(), contactApiDevPlugin(), monitoringApiDevPlugin()],
-  base: mode === 'docker' ? '/' : '/my_portfolio/',
+  base: mode === 'docker' || mode === 'vercel' || process.env.VERCEL ? '/' : '/my_portfolio/',
 }))

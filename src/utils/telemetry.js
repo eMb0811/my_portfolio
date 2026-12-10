@@ -1,3 +1,5 @@
+import { SECTION_IDS } from '../data/sections.js';
+
 /**
  * Telemetry and APM Client Tracking Utility
  * Handles visitor presence, live section observation, and high-value event tracking
@@ -73,7 +75,6 @@ export function initSectionTracking(onSectionChange) {
     return () => {};
   }
 
-  const sectionIds = ['home', 'about', 'skills', 'projects', 'contact'];
   let currentSection = '';
   let timeoutId = null;
 
@@ -104,7 +105,7 @@ export function initSectionTracking(onSectionChange) {
     }
   );
 
-  sectionIds.forEach((id) => {
+  SECTION_IDS.forEach((id) => {
     const el = document.getElementById(id);
     if (el) observer.observe(el);
   });
